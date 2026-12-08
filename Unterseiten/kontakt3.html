@@ -283,6 +283,7 @@ function sendMail() {
 <b>Name:</b> ${escapeHTML(name)}
 <b>E-Mail:</b> ${escapeHTML(email)}
 <b>Telefon:</b> ${escapeHTML(telefon)}
+<b>Sprache:</b> ${(document.documentElement.lang || "de").toUpperCase()}
 
 <b>VON:</b> ${escapeHTML(vonAdresse)}
 <b>NACH:</b> ${escapeHTML(nachAdresse)}
@@ -322,6 +323,7 @@ function sendMail() {
 }
 </script>
 
+<script src="../sprache.js"></script>
 </body>
 </html>
 

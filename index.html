@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Umzugshilfe Trier & Umzüge | Studies</title>
-<meta property="og:title" content="Studies – Umzugshilfe in Trier">
-<meta property="og:description" content="Privat- und Gewerbeumzüge, Möbelmontage, Transporte und Entrümpelung in Trier und Umgebung. Jetzt anfragen!">
+<title>Umzüge & Transporte Trier, Rheinland-Pfalz, Luxemburg & EU-weit | Studies</title>
+<meta property="og:title" content="Studies – Umzüge & Transporte in Rheinland-Pfalz, Luxemburg & EU-weit">
+<meta property="og:description" content="Privat- und Gewerbeumzüge, Möbelmontage, Transporte und Entrümpelung – von Trier aus in ganz Rheinland-Pfalz, nach Luxemburg und EU-weit. Preis online berechnen!">
 <meta property="og:image" content="https://studies-service.de/Img/Logo.png">
 <meta property="og:url" content="https://studies-service.de/">
 <meta property="og:type" content="website">
-<meta name="description" content="Professionelle Umzugshilfe in Trier. Studies bietet Umzugsservice, Möbelmontage und Transporte. Schnell, zuverlässig & günstig in Trier und Umgebung. Jetzt anfragen!">
+<meta name="description" content="Umzüge, Möbelmontage, Transporte und Entrümpelung: Studies ist von Trier aus in ganz Rheinland-Pfalz, Luxemburg und EU-weit für Sie da. Zuverlässig & fair – Preis direkt online berechnen.">
 <link rel="icon" href="Img/Logo.png" type="image/png">
 <link rel="canonical" href="https://studies-service.de/">
 
@@ -30,6 +30,7 @@
     "addressCountry": "DE"
   },
   "url": "https://studies-service.de/",
+  "areaServed": ["Trier", "Rheinland-Pfalz", "Luxemburg", "Europäische Union"],
   "priceRange": "€€"
 }
 </script>
@@ -128,6 +129,9 @@
   .marken-bild {max-width:540px;}
   .flug {animation:fliegen 6s ease-in-out infinite;transform-origin:50% 70%;}
   .flug img {width:100%;height:auto;display:block;filter:drop-shadow(0 18px 22px rgba(0,20,60,0.35));}
+  .flug.aktiv {animation:none;}
+  .flug canvas {width:100%;height:auto;display:block;filter:drop-shadow(0 16px 18px rgba(0,20,60,0.28));}
+  .flug.aktiv + .flug-schatten {display:none;}
   .flug-schatten {
     width:70%;height:22px;margin:18px auto 0;border-radius:50%;
     background:radial-gradient(ellipse at center,rgba(0,20,60,0.45),rgba(0,20,60,0) 70%);
@@ -403,9 +407,9 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-text">
-      <span class="hero-badge">📍 Trier &amp; Region · 🇪🇺 EU-weit von und nach Trier</span>
-      <h1>Ihr Umzug in Trier – stressfrei &amp; fair</h1>
-      <p class="lead">Umzüge und Transporte in Trier und der gesamten Region – sowie EU-weit von und nach Trier. Für Privat- und Gewerbekunden: zuverlässig, sorgfältig und zu fairen Preisen.</p>
+      <span class="hero-badge">📍 Trier · Rheinland-Pfalz · Luxemburg · 🇪🇺 EU-weit</span>
+      <h1>Ihr Umzug – stressfrei, sicher &amp; fair</h1>
+      <p class="lead">Umzüge und Transporte von Trier aus in ganz Rheinland-Pfalz, nach Luxemburg und EU-weit. Für Privat- und Gewerbekunden: zuverlässig, sorgfältig und zu fairen Preisen.</p>
       <div class="hero-buttons">
         <a class="btn btn-weiss" href="#leistungen">Jetzt Preis berechnen</a>
         <a class="btn btn-rahmen" href="https://wa.me/491782550568" target="_blank" rel="noopener">💬 WhatsApp</a>
@@ -427,7 +431,7 @@
   <div class="vorteil einblenden"><span class="icon">🏠</span>Privat &amp; Gewerbe</div>
   <div class="vorteil einblenden"><span class="icon">🚐</span>Transporter bis 3,5 t</div>
   <div class="vorteil einblenden"><span class="icon">🛠️</span>Werkzeug inklusive</div>
-  <div class="vorteil einblenden"><span class="icon">💶</span>Faire Preise</div>
+  <div class="vorteil einblenden"><span class="icon">🌍</span>RLP, Luxemburg &amp; EU</div>
 </div>
 
 <!-- Hier soll der Rabatt erscheinen -->
@@ -608,5 +612,7 @@
 <script src="firebase-config.js"></script>
 <script src="rabatt-anzeige.js"></script>
 
+<script src="flug.js" defer></script>
+<script src="sprache.js"></script>
 </body>
 </html>

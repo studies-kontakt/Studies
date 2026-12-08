@@ -263,9 +263,10 @@ function sendMail() {
 <b>Name:</b> ${escapeHTML(name)}
 <b>E-Mail:</b> ${escapeHTML(email)}
 <b>Telefon:</b> ${escapeHTML(telefon)}
+<b>Sprache:</b> ${(document.documentElement.lang || "de").toUpperCase()}
 
 <b>Details:</b>
-${escapeHTML(document.getElementById("reviewData").innerText)}
+${escapeHTML(window.mitDeutsch ? window.mitDeutsch(() => document.getElementById("reviewData").innerText) : document.getElementById("reviewData").innerText)}
 `;
 
   const photos = (data.moebel && Array.isArray(data.moebel)) 
@@ -299,6 +300,7 @@ ${escapeHTML(document.getElementById("reviewData").innerText)}
 }
 </script>
 
+<script src="../sprache.js"></script>
 </body>
 </html>
 
