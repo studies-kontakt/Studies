@@ -64,8 +64,8 @@
       const s = 0.92 + Math.sin(t * 1.3) * 0.03;
       const sy = H + OBEN + 62;
       const g = ctx.createRadialGradient(W / 2, sy, 10, W / 2, sy, 360 * s);
-      g.addColorStop(0, 'rgba(0,25,70,' + (0.42 * s) + ')');
-      g.addColorStop(1, 'rgba(0,25,70,0)');
+      g.addColorStop(0, 'rgba(4,40,46,' + (0.42 * s) + ')');
+      g.addColorStop(1, 'rgba(4,40,46,0)');
       ctx.save(); ctx.translate(W / 2, sy); ctx.scale(1, 0.13); ctx.translate(-W / 2, -sy);
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W / 2, sy, 380 * s, 0, Math.PI * 2); ctx.fill();
       ctx.restore();

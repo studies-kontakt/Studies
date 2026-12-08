@@ -35,16 +35,16 @@
 }
 </script>
 
-<link rel="stylesheet" href="fonts/roboto-condensed.css">
-<link rel="stylesheet" href="styles/Kopzeile.css">
-<link rel="stylesheet" href="styles/footer.css">
+<link rel="stylesheet" href="fonts/roboto-condensed.css?v=20261208b">
+<link rel="stylesheet" href="styles/Kopzeile.css?v=20261208b">
+<link rel="stylesheet" href="styles/footer.css?v=20261208b">
 <style>
   * {margin:0;padding:0;box-sizing:border-box;}
   html {scroll-behavior:smooth;}
   body {
     font-family:'Roboto Condensed', sans-serif;
-    background:#f4f6f8;
-    color:#1f2d3d;
+    background:#f4f7f7;
+    color:#1d2b2e;
     line-height:1.5;
   }
   a {text-decoration:none;color:inherit;}
@@ -70,7 +70,7 @@
     border-radius:28px;
     padding:50px 50px;
     color:white;
-    box-shadow:0 25px 60px rgba(0,80,150,0.30);
+    box-shadow:0 25px 60px rgba(13,92,105,0.30);
     position:relative;
     overflow:hidden;
   }
@@ -128,14 +128,14 @@
   .marken-bild .foto-badge {left:auto;right:0;bottom:30px;padding:10px 16px;}
   .marken-bild {max-width:540px;}
   .flug {animation:fliegen 6s ease-in-out infinite;transform-origin:50% 70%;}
-  .flug img {width:100%;height:auto;display:block;filter:drop-shadow(0 18px 22px rgba(0,20,60,0.35));}
+  .flug img {width:100%;height:auto;display:block;filter:drop-shadow(0 18px 22px rgba(4,40,46,0.35));}
   .flug.aktiv {animation:none;}
   .flagge-eu {width:22px;height:15px;vertical-align:-2px;margin:0 6px 0 2px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,0.35);}
-  .flug canvas {width:100%;height:auto;display:block;filter:drop-shadow(0 16px 18px rgba(0,20,60,0.28));}
+  .flug canvas {width:100%;height:auto;display:block;filter:drop-shadow(0 16px 18px rgba(4,40,46,0.28));}
   .flug.aktiv + .flug-schatten {display:none;}
   .flug-schatten {
     width:70%;height:22px;margin:18px auto 0;border-radius:50%;
-    background:radial-gradient(ellipse at center,rgba(0,20,60,0.45),rgba(0,20,60,0) 70%);
+    background:radial-gradient(ellipse at center,rgba(4,40,46,0.45),rgba(4,40,46,0) 70%);
     animation:schatten 6s ease-in-out infinite;
   }
   @keyframes fliegen {
@@ -200,7 +200,7 @@
   .chef-foto img {
     width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;
     border-radius:22px;display:block;
-    box-shadow:0 25px 45px rgba(0,60,120,0.25);
+    box-shadow:0 25px 45px rgba(7,59,68,0.25);
     transform:rotateY(8deg);
     transition:transform .5s;
   }
@@ -211,7 +211,7 @@
   .chef .titel-gf {font-weight:600;color:#073b44;margin-top:-8px;}
   .chef .zitat {
     border-left:4px solid var(--blau);padding:6px 0 6px 16px;
-    font-style:italic;color:#1f2d3d;
+    font-style:italic;color:#1d2b2e;
   }
 
   .illustration {
@@ -255,7 +255,7 @@
     transition:transform .15s ease-out, box-shadow .3s;
     will-change:transform;
   }
-  .tarif-card:hover {box-shadow:0 25px 50px rgba(0,90,170,0.20);}
+  .tarif-card:hover {box-shadow:0 25px 50px rgba(13,92,105,0.20);}
   .tarif-card img {
     width:130px;margin-bottom:15px;align-self:center;
     transform:translateZ(40px);
@@ -266,7 +266,7 @@
     display:flex;align-items:center;justify-content:center;font-size:70px;
     background:radial-gradient(circle at 35% 30%,#e6f3f4,#c9e6e9);
     transform:translateZ(40px);
-    box-shadow:0 12px 20px rgba(0,80,150,0.15);
+    box-shadow:0 12px 20px rgba(13,92,105,0.15);
   }
   .tarif-card .preis-hinweis {display:block;font-size:14px;font-weight:700;color:#073b44;margin:-14px 0 16px;}
   .tarif-btn.wa {background:linear-gradient(90deg,#1ebe5d,#25d366);}
@@ -373,7 +373,7 @@
     .tarif-card {transition:none;}
   }
 </style>
-<link rel="stylesheet" href="styles/startseite.css">
+<link rel="stylesheet" href="styles/startseite.css?v=20261208b">
 </head>
 <body>
 
@@ -615,10 +615,10 @@
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 
 <!-- Rabatt-Anzeige Script -->
-<script src="firebase-config.js"></script>
-<script src="rabatt-anzeige.js"></script>
+<script src="firebase-config.js?v=20261208b"></script>
+<script src="rabatt-anzeige.js?v=20261208b"></script>
 
-<script src="flug.js" defer></script>
-<script src="sprache.js"></script>
+<script src="flug.js?v=20261208b" defer></script>
+<script src="sprache.js?v=20261208b"></script>
 </body>
 </html>

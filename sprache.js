@@ -484,20 +484,30 @@
   function kopfzeile() {
     const k = document.querySelector('.Kopfzeile');
     if (!k) return;
-    let letzte = window.scrollY, tick = false;
-    window.addEventListener('scroll', () => {
+    const css = document.createElement('style');
+    css.textContent = '.Kopfzeile{transition:transform .35s ease,box-shadow .35s ease!important;will-change:transform}' +
+      '.Kopfzeile.eingeklappt{transform:translateY(-115%)!important;box-shadow:none!important}';
+    document.head.appendChild(css);
+    const pos = e => {
+      const t = e && e.target && e.target.nodeType === 1 ? e.target.scrollTop : 0;
+      return Math.max(window.pageYOffset || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0, t || 0);
+    };
+    let letzte = pos(), tick = false;
+    const pruefen = e => {
       if (tick) return;
       tick = true;
       requestAnimationFrame(() => {
-        const y = window.scrollY, d = y - letzte;
+        const y = pos(e), d = y - letzte;
         const menu = document.querySelector('.nav-links.active');
         if (y < 80) k.classList.remove('eingeklappt');
-        else if (d > 6 && !menu) k.classList.add('eingeklappt');
-        else if (d < -6) k.classList.remove('eingeklappt');
-        if (Math.abs(d) > 6) letzte = y;
+        else if (d > 5 && !menu) k.classList.add('eingeklappt');
+        else if (d < -5) k.classList.remove('eingeklappt');
+        if (Math.abs(d) > 5 || y < 80) letzte = y;
         tick = false;
       });
-    }, { passive: true });
+    };
+    window.addEventListener('scroll', pruefen, { passive: true });
+    document.addEventListener('scroll', pruefen, { passive: true, capture: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kopfzeile);
   else kopfzeile();
