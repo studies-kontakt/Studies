@@ -132,6 +132,7 @@ button {
   text-align:center;margin-top:20px;
 }
 </style>
+<style>body{padding-top:80px}@media(max-width:768px){body{padding-top:20px}}</style>
 </head>
 <body>
 
@@ -196,7 +197,9 @@ button {
   </div>
 </footer>
 
+<script src="../schwer.js?v=20261208e"></script>
 <script>
+function datumEU(d) { return /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? d.split('-').reverse().join('.') : d; }
 const menuButton = document.getElementById('menuButton');
 const navLinks = document.getElementById('navLinks');
 menuButton.addEventListener('click', () => {
@@ -269,6 +272,12 @@ async function getDistance(vonAdresse, nachAdresse) {
   }
 }
 
+// ===== Preis-Einstellungen =====
+const STUNDENLOHN = 35; // € pro Stunde und pro Helfer
+const HELFER = 1;       // Fahrer (35 €/Std.)
+const KM_PREIS = 0.5;   // € pro km
+const MIN_STUNDEN = 3;  // Mindestauftrag
+
 async function calculatePrice() {
   console.log('📄 Starte Transport-Berechnung...');
   console.log('Daten:', data);
@@ -307,8 +316,9 @@ async function calculatePrice() {
     // Home→Von: nur einmal (Hinfahrt zum Startort)
     // Von→Nach: × Anzahl Fahrten (mehrere Touren zwischen Auflade- und Abladeplatz)
     // Nach→Home: nur einmal (Rückfahrt nach Hause)
-    const gesamtKm = distHomeVon + (distVonNach * anzahlFahrten) + distNachHome;
-    const kmKosten = gesamtKm * 0.85;
+    // Leerfahrten zurück zum Startort zwischen den Fahrten mitrechnen
+    const gesamtKm = distHomeVon + distVonNach * (anzahlFahrten * 2 - 1) + distNachHome;
+    const kmKosten = gesamtKm * KM_PREIS;
     
     data.distanceHomeVon = distHomeVon.toFixed(2);
     data.distanceVonNach = distVonNach.toFixed(2);
@@ -323,18 +333,24 @@ async function calculatePrice() {
     console.log(`🚗 Gesamt: ${gesamtKm.toFixed(2)} km`);
   }
   
-  const startpreis = data.tag_typ === 'Wochenende' ? 300 : 100;
+  const startpreis = data.tag_typ === 'Wochenende' ? 250 : 100;
   console.log(`💵 Startpreis (${data.tag_typ}): ${startpreis}€`);
   
-  const arbeitsstunden = parseFloat(data.arbeitsstunden) || 1;
-  const stundenKosten = arbeitsstunden * 25;
+  // Mindestauftrag: 3 Stunden
+  const arbeitsstunden = Math.max(MIN_STUNDEN, parseFloat(data.arbeitsstunden) || 0);
+  data.arbeitsstunden = arbeitsstunden;
+  const stundenKosten = arbeitsstunden * STUNDENLOHN * HELFER;
+  const schwerAufpreis = SchwereGegenstaende.aufpreisSchwer(data.schwer);
+  data.schwerAufpreis = schwerAufpreis;
   console.log(`⏱️ Arbeitsstunden: ${arbeitsstunden} Std. = ${stundenKosten}€`);
   
-  const gesamtpreis = startpreis + stundenKosten + parseFloat(data.kmKosten || 0);
+  const gesamtpreis = startpreis + stundenKosten + parseFloat(data.kmKosten || 0) + schwerAufpreis;
   
   data.startpreis = startpreis;
+  data.helfer = HELFER;
   data.stundenKosten = isFinite(stundenKosten) ? stundenKosten.toFixed(2) : '0.00';
-  data.totalPrice = isFinite(gesamtpreis) ? gesamtpreis.toFixed(2) : null;
+  const streckeOk = distHomeVon !== null && distVonNach !== null && distNachHome !== null;
+  data.totalPrice = streckeOk && isFinite(gesamtpreis) ? gesamtpreis.toFixed(2) : null;
   
   console.log('✅ Berechnung abgeschlossen. Gesamtpreis:', data.totalPrice, '€');
   
@@ -357,7 +373,7 @@ async function displayData() {
       ${nachAdresse}
     </div>
     <div class="label-group">
-      <strong>📅 Datum:</strong> ${calculatedData.datum || '-'}
+      <strong>📅 Datum:</strong> ${datumEU(calculatedData.datum) || '-'}
     </div>
     <div class="label-group">
       <strong>📆 Tag-Typ:</strong> ${calculatedData.tag_typ || '-'}
@@ -370,6 +386,9 @@ async function displayData() {
     </div>
     <div class="label-group">
       <strong>⏱️ Gebuchte Arbeitsstunden:</strong> ${calculatedData.arbeitsstunden} Std.
+    </div>
+    <div class="label-group">
+      <strong>🏋️ Schwere Gegenstände:</strong><br>${SchwereGegenstaende.uebersicht(calculatedData.schwer)}
     </div>
 
     <div class="price-section">
@@ -392,7 +411,7 @@ document.getElementById('confirm').onclick = () => location.href = 'kontakt3.htm
 displayData();
 </script>
 
-<script src="../sprache.js?v=20261208b"></script>
+<script src="../sprache.js?v=20261208h"></script>
 </body>
 </html>
 

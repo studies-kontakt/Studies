@@ -104,6 +104,7 @@ button:disabled {
   color:#0d5c69;margin-top:15px;
 }
 </style>
+<style>@media(min-width:769px){body{padding-top:60px}}</style>
 </head>
 <body>
 
@@ -170,7 +171,9 @@ button:disabled {
   </div>
 </footer>
 
+<script src="../meldung.js?v=20261208f"></script>
 <script>
+function datumEU(d) { return /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? d.split('-').reverse().join('.') : d; }
 const menuButton = document.getElementById('menuButton');
 const navLinks = document.getElementById('navLinks');
 menuButton.addEventListener('click', () => {
@@ -193,7 +196,7 @@ document.getElementById('transportDetails').innerHTML = `
     ${nachAdresse}
   </div>
   <div class="label-group">
-    <strong>Datum:</strong> ${data.datum || '-'}
+    <strong>Datum:</strong> ${datumEU(data.datum) || '-'}
   </div>
   <div class="label-group">
     <strong>Tag-Typ:</strong> ${data.tag_typ || '-'}
@@ -208,7 +211,8 @@ document.getElementById('transportDetails').innerHTML = `
     <strong>Gebuchte Arbeitsstunden:</strong> ${data.arbeitsstunden || 1} Std.
   </div>
   <div class="label-group">
-    <strong>Gesamt-KM:</strong> ${data.gesamtKm || '-'} km
+    <strong>Schwere Gegenstände (über 100 kg):</strong><br>
+    ${(data.schwer && data.schwer.length) ? data.schwer.map(g => `• ${escapeHTML(g.art)} – ${escapeHTML(String(g.kg))} kg`).join('<br>') : 'Keine'}
   </div>
   <div class="price-highlight">
     💰 Gesamtpreis: ${data.totalPrice || '-'} €
@@ -288,12 +292,14 @@ function sendMail() {
 <b>VON:</b> ${escapeHTML(vonAdresse)}
 <b>NACH:</b> ${escapeHTML(nachAdresse)}
 
-<b>Datum:</b> ${escapeHTML(data.datum || "-")}
+<b>Datum:</b> ${escapeHTML(datumEU(data.datum) || "-")}
 <b>Tag-Typ:</b> ${escapeHTML(data.tag_typ || "-")}
 <b>Zeit:</b> ${escapeHTML(`${data.zeit_von || '-'} – ${data.zeit_bis || '-'}`)}
 <b>Fahrten:</b> ${escapeHTML(String(data.anzahl_fahrten || "1"))}
 <b>Arbeitsstunden:</b> ${escapeHTML(String(data.arbeitsstunden || "1"))}
 <b>Gesamt-KM:</b> ${escapeHTML(String(data.gesamtKm || "-"))}
+<b>Helfer:</b> ${escapeHTML(String(data.helfer || "-"))}
+<b>Schwere Gegenstände:</b> ${escapeHTML((data.schwer && data.schwer.length) ? data.schwer.map(g => `${g.art} (${g.kg} kg)`).join(", ") : "Keine")}
 <b>Preis:</b> ${escapeHTML(String(data.totalPrice || "-"))} €`;
 
   fetch("https://studiesmoebel.studies-kontakt.workers.dev", {
@@ -304,26 +310,25 @@ function sendMail() {
   .then(r => r.json())
   .then(res => {
     if (res && res.ok) {
-      alert("Ihre Anfrage wurde erfolgreich versendet. Wir prüfen alle Angaben und melden uns schnellstmöglich bei Ihnen.");
       sessionStorage.clear();
-      window.location.href = "Tanke.html";
+      Meldung.erfolg(() => { window.location.href = "Tanke.html"; });
     } else {
       console.error("Telegram API Antwort:", res);
-      alert("❌ Fehler beim Versenden. Bitte später erneut versuchen.");
+      Meldung.fehler();
       btn.disabled = false;
       btn.innerText = "Jetzt Anfrage senden";
     }
   })
   .catch(err => {
     console.error("Fehler:", err);
-    alert("❌ Fehler beim Versenden. Bitte später erneut versuchen.");
+    Meldung.fehler();
     btn.disabled = false;
     btn.innerText = "Jetzt Anfrage senden";
   });
 }
 </script>
 
-<script src="../sprache.js?v=20261208b"></script>
+<script src="../sprache.js?v=20261208h"></script>
 </body>
 </html>
 

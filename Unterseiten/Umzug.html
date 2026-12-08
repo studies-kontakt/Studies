@@ -314,6 +314,10 @@ h3 {margin-bottom:12px;font-size:18px;color:#ffffff;}
     <!-- AUSZUG -->
     <h3>Auszug</h3>
 
+    <label for="volumen">Umzugsvolumen in m³ (optional):</label>
+    <input id="volumen" type="number" min="1" step="0.5" placeholder="m³ (optional)">
+    <p class="volumen-hinweis" style="font-size:14px;color:#666;margin:8px 0 18px;">Eine Ladung (Transporter) fasst ca. 14–16 m³. Wenn Sie Ihr Volumen kennen, reicht diese Angabe: Zimmer und Größe müssen Sie dann nicht ausfüllen.</p>
+
     <label>Wohnart:</label>
     <div class="wohnart-gruppe">
       <input type="radio" id="haus_auszug" name="wohnart_auszug" value="Haus"><label for="haus_auszug">Haus</label>
@@ -324,11 +328,14 @@ h3 {margin-bottom:12px;font-size:18px;color:#ffffff;}
     <label for="etage_auszug">Etage:</label>
     <input id="etage_auszug" type="text" placeholder="z.B. EG, 1, 2" required>
 
+    <div class="nur-ohne-volumen">
     <label for="zimmer_auszug_input">Anzahl der Zimmer:</label>
     <input id="zimmer_auszug_input" type="number" min="1" placeholder="Anzahl" required>
 
     <label for="groesse_auszug">Größe (ca. m²):</label>
     <input id="groesse_auszug" type="number" min="1" placeholder="m²" required>
+    </div>
+
 
     <label>Aufzug vorhanden?</label>
     <div class="aufzug-gruppe">
@@ -351,11 +358,13 @@ h3 {margin-bottom:12px;font-size:18px;color:#ffffff;}
     <label for="etage_einzug">Etage:</label>
     <input id="etage_einzug" type="text" placeholder="z.B. EG, 1, 2" required>
 
+    <div class="nur-ohne-volumen">
     <label for="zimmer_einzug_input">Anzahl der Zimmer:</label>
     <input id="zimmer_einzug_input" type="number" min="1" placeholder="Anzahl" required>
 
     <label for="groesse_einzug">Größe (ca. m²):</label>
     <input id="groesse_einzug" type="number" min="1" placeholder="m²" required>
+    </div>
 
     <label>Aufzug vorhanden?</label>
     <div class="aufzug-gruppe">
@@ -409,6 +418,9 @@ h3 {margin-bottom:12px;font-size:18px;color:#ffffff;}
       <input type="radio" id="transporter_ja" name="transporter" value="Ja"><label for="transporter_ja">Ja</label>
       <input type="radio" id="transporter_nein" name="transporter" value="Nein"><label for="transporter_nein">Nein</label>
     </div>
+
+    <!-- SCHWERE GEGENSTÄNDE -->
+    <div id="schwerSection" style="margin-top:15px;"></div>
 
     <button class="submit-btn" id="absenden" type="button">Preis berechnen</button>
 
@@ -575,12 +587,13 @@ document.getElementById('absenden').addEventListener('click', () => {
     etage_auszug.focus();
     return;
   }
-  if (!zimmer_auszug_input.value || zimmer_auszug_input.value < 1) {
+  const hatVolumen = Number(document.getElementById('volumen').value) > 0;
+  if (!hatVolumen && (!zimmer_auszug_input.value || zimmer_auszug_input.value < 1)) {
     alert('❌ Bitte geben Sie die Anzahl der Zimmer beim Auszug an.');
     zimmer_auszug_input.focus();
     return;
   }
-  if (!groesse_auszug.value || groesse_auszug.value < 1) {
+  if (!hatVolumen && (!groesse_auszug.value || groesse_auszug.value < 1)) {
     alert('❌ Bitte geben Sie die Größe beim Auszug an.');
     groesse_auszug.focus();
     return;
@@ -599,12 +612,12 @@ document.getElementById('absenden').addEventListener('click', () => {
     etage_einzug.focus();
     return;
   }
-  if (!zimmer_einzug_input.value || zimmer_einzug_input.value < 1) {
+  if (!hatVolumen && (!zimmer_einzug_input.value || zimmer_einzug_input.value < 1)) {
     alert('❌ Bitte geben Sie die Anzahl der Zimmer beim Einzug an.');
     zimmer_einzug_input.focus();
     return;
   }
-  if (!groesse_einzug.value || groesse_einzug.value < 1) {
+  if (!hatVolumen && (!groesse_einzug.value || groesse_einzug.value < 1)) {
     alert('❌ Bitte geben Sie die Größe beim Einzug an.');
     groesse_einzug.focus();
     return;
@@ -636,6 +649,9 @@ document.getElementById('absenden').addEventListener('click', () => {
     }
   });
 
+  const schwer = SchwereGegenstaende.lesen();
+  if (schwer === null) return;
+
   const data = {
     von_strasse: von_strasse.value.trim(),
     von_hausnr: von_hausnr.value.trim(),
@@ -653,6 +669,7 @@ document.getElementById('absenden').addEventListener('click', () => {
     etage_auszug: etage_auszug.value.trim(),
     zimmer_auszug: zimmer_auszug_input.value,
     groesse_auszug: groesse_auszug.value,
+    volumen: document.getElementById('volumen').value,
     aufzug_auszug: document.querySelector('input[name="aufzug_auszug"]:checked').value,
 
     wohnart_einzug: document.querySelector('input[name="wohnart_einzug"]:checked').value,
@@ -664,7 +681,8 @@ document.getElementById('absenden').addEventListener('click', () => {
     zahlung: document.querySelector('input[name="zahlung"]:checked').value,
     transporter: document.querySelector('input[name="transporter"]:checked').value,
 
-    moebel: JSON.stringify(moebelItems)
+    moebel: JSON.stringify(moebelItems),
+    schwer: schwer
   };
 
   sessionStorage.setItem('umzugData', JSON.stringify(data));
@@ -677,7 +695,22 @@ document.getElementById('absenden').addEventListener('click', () => {
 <script src="../firebase-config.js?v=20261208b"></script>
 <script src="../rabatt-anzeige.js?v=20261208b"></script>
 
-<script src="../sprache.js?v=20261208b"></script>
+<script>
+(function () {
+  const vol = document.getElementById('volumen');
+  const umschalten = () => {
+    const an = Number(vol.value) > 0;
+    document.querySelectorAll('.nur-ohne-volumen').forEach(d => d.style.display = an ? 'none' : '');
+  };
+  vol.addEventListener('input', umschalten);
+  umschalten();
+})();
+</script>
+<script src="../schwer.js?v=20261208e"></script>
+<script>SchwereGegenstaende.einbauen(document.getElementById('schwerSection'));</script>
+<script src="../adresse.js?v=20261208e"></script>
+<script>AdressSuche.einrichten(['von','nach']);</script>
+<script src="../sprache.js?v=20261208h"></script>
 </body>
 </html>
 

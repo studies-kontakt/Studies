@@ -265,6 +265,9 @@ button:hover {
     <label>Wie viele Fahrten benötigen Sie?</label>
     <input id="anzahl_fahrten" type="number" min="1" value="1" placeholder="Anzahl der Fahrten" required>
 
+    <!-- SCHWERE GEGENSTÄNDE -->
+    <div id="schwerSection" style="margin-top:15px;"></div>
+
     <button id="absenden" type="button">Preis berechnen</button>
   </div>
 </div>
@@ -388,7 +391,8 @@ function aktualisiereStundenAnzeige() {
       // ALLES OK
       zeitBisInput.classList.remove('error');
       zeitFehlerBox.style.display = 'none';
-      stundenAnzeige.innerHTML = `⏱️ <strong>Buchungsdauer:</strong> ${arbeitsstunden} Stunde${arbeitsstunden !== 1 ? 'n' : ''}`;
+      stundenAnzeige.innerHTML = `⏱️ <strong>Buchungsdauer:</strong> ${arbeitsstunden} Stunde${arbeitsstunden !== 1 ? 'n' : ''}` +
+        (arbeitsstunden < 3 ? '<br><small>Mindestbuchung: 3 Stunden</small>' : '');
       stundenAnzeige.style.display = 'block';
       stundenAnzeige.classList.remove('wochenende');
     }
@@ -482,6 +486,9 @@ document.getElementById('absenden').addEventListener('click', () => {
     return;
   }
 
+  const schwer = SchwereGegenstaende.lesen();
+  if (schwer === null) return;
+
   // 7. Daten zusammenstellen
   const data = {
     von_strasse: von_strasse.value.trim(),
@@ -497,7 +504,8 @@ document.getElementById('absenden').addEventListener('click', () => {
     zeit_von: zeit_von.value,
     zeit_bis: zeit_bis.value,
     anzahl_fahrten: anzahl_fahrten.value,
-    arbeitsstunden: arbeitsstunden
+    arbeitsstunden: arbeitsstunden,
+    schwer: schwer
   };
 
   sessionStorage.setItem('transportData', JSON.stringify(data));
@@ -513,7 +521,11 @@ document.getElementById('absenden').addEventListener('click', () => {
 <script src="../firebase-config.js?v=20261208b"></script>
 <script src="../rabatt-anzeige.js?v=20261208b"></script>
 
-<script src="../sprache.js?v=20261208b"></script>
+<script src="../schwer.js?v=20261208e"></script>
+<script>SchwereGegenstaende.einbauen(document.getElementById('schwerSection'));</script>
+<script src="../adresse.js?v=20261208e"></script>
+<script>AdressSuche.einrichten(['von','nach']);</script>
+<script src="../sprache.js?v=20261208h"></script>
 </body>
 </html>
 
