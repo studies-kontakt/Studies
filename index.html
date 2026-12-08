@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Umzugshilfe Trier & Umzüge | Studies Umzüge</title>
+<meta property="og:title" content="Studies Umzüge – Umzugshilfe in Trier">
+<meta property="og:description" content="Umzug, Möbelmontage und Transporte in Trier und Umgebung. Jetzt Angebot online anfragen!">
+<meta property="og:image" content="https://studies-service.de/Img/Logo.png">
+<meta property="og:url" content="https://studies-service.de/">
+<meta property="og:type" content="website">
 <meta name="description" content="Professionelle Umzugshilfe in Trier. Studies Umzüge bietet Umzugsservice, Möbelmontage und Transporte. Schnell, zuverlässig & günstig in Trier und Umgebung. Jetzt anfragen!">
 <link rel="icon" href="Img/Logo.png" type="image/png">
 <link rel="canonical" href="https://studies-service.de/">
@@ -34,87 +39,223 @@
 <link rel="stylesheet" href="styles/footer.css">
 <style>
   * {margin:0;padding:0;box-sizing:border-box;}
+  html {scroll-behavior:smooth;}
   body {
     font-family:'Roboto Condensed', sans-serif;
     background:#f4f6f8;
-    color:#333;
+    color:#1f2d3d;
     line-height:1.5;
   }
   a {text-decoration:none;color:inherit;}
-
-  /* WELCOME */
-  .welcome-area {
-    margin-top:175px;
-    text-align:center;
-    padding:20px;
-  }
-  .welcome-area h1 {
-    font-size:32px;
-    color:#0077cc;
-    margin-bottom:10px;
-  }
-  .welcome-area p {
-    font-size:18px;
-    color:#555;
-    margin-bottom:30px;
+  :root {
+    --blau:#0077cc;
+    --blau-dunkel:#0a3d62;
+    --hell:#e8f4ff;
   }
 
-  /* TARIF BOXES */
-  .tarif-container {
+  /* ===== HERO ===== */
+  .hero {
+    margin-top:195px;
+    padding:0 20px;
+  }
+  .hero-inner {
     max-width:1100px;
     margin:0 auto;
-    padding:0 20px;
     display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:25px;
-  }
-
-  @media(max-width:850px){
-    .tarif-container {grid-template-columns:1fr;}
-  }
-
-  .tarif-card {
-    background:white;
-    padding:25px;
-    border-radius:18px;
-    box-shadow:0 10px 25px rgba(0,0,0,0.08);
-    text-align:center;
-    transition:0.3s;
-  }
-  .tarif-card:hover {
-    transform:translateY(-5px);
-    box-shadow:0 15px 35px rgba(0,0,0,0.12);
-  }
-
-  /* BILDER IN DEN KARTEN */
-  .tarif-card img {
-    width:120px;
-    margin-bottom:15px;
-  }
-
-  .tarif-card h3 {
-    color:#0077cc;
-    font-size:22px;
-    margin-bottom:12px;
-  }
-  .tarif-card p {
-    font-size:16px;
-    color:#444;
-    margin-bottom:25px;
-  }
-
-  .tarif-btn {
-    display:block;
-    width:100%;
-    padding:14px;
-    border-radius:12px;
-    font-size:17px;
-    font-weight:600;
+    grid-template-columns:1.1fr 0.9fr;
+    align-items:center;
+    gap:30px;
+    background:linear-gradient(135deg,#0a3d62 0%,#0077cc 60%,#00aaff 100%);
+    border-radius:28px;
+    padding:50px 50px;
     color:white;
+    box-shadow:0 25px 60px rgba(0,80,150,0.30);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-inner::before,
+  .hero-inner::after {
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.08);
+  }
+  .hero-inner::before {width:420px;height:420px;right:-120px;top:-160px;}
+  .hero-inner::after {width:260px;height:260px;left:-90px;bottom:-130px;}
+
+  .hero-badge {
+    display:inline-block;
+    background:rgba(255,255,255,0.18);
+    padding:6px 14px;
+    border-radius:999px;
+    font-size:15px;
+    margin-bottom:16px;
+  }
+  .hero h1 {
+    font-size:46px;
+    line-height:1.1;
+    margin-bottom:16px;
+  }
+  .hero p.lead {
+    font-size:20px;
+    opacity:0.92;
+    margin-bottom:28px;
+    max-width:480px;
+  }
+  .hero-buttons {display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1;}
+  .btn {
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:15px 26px;border-radius:14px;font-size:18px;font-weight:700;
+    transition:transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn:hover {transform:translateY(-3px);}
+  .btn-weiss {background:white;color:var(--blau);box-shadow:0 10px 25px rgba(0,0,0,0.18);}
+  .btn-rahmen {border:2px solid rgba(255,255,255,0.8);color:white;}
+  .btn-rahmen:hover {background:rgba(255,255,255,0.12);}
+
+  .hero-bild {
+    position:relative;z-index:1;
+    display:flex;justify-content:center;
+    perspective:800px;
+  }
+  .hero-bild img {
+    width:100%;max-width:360px;height:auto;
+    filter:drop-shadow(0 30px 35px rgba(0,0,0,0.35));
+    animation:schweben 4s ease-in-out infinite;
+  }
+  @keyframes schweben {
+    0%,100% {transform:translateY(0) rotateY(-8deg);}
+    50% {transform:translateY(-14px) rotateY(8deg);}
+  }
+
+  /* ===== VORTEILE-LEISTE ===== */
+  .vorteile {
+    max-width:1100px;margin:-30px auto 0;padding:0 40px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+    position:relative;z-index:2;
+  }
+  .vorteil {
+    background:white;border-radius:16px;padding:16px;
+    display:flex;align-items:center;gap:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    font-weight:600;font-size:16px;
+  }
+  .vorteil span.icon {
+    flex-shrink:0;width:42px;height:42px;border-radius:12px;
+    background:var(--hell);display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+
+  /* ===== ABSCHNITTE ===== */
+  .abschnitt {max-width:1100px;margin:70px auto 0;padding:0 20px;}
+  .abschnitt-titel {text-align:center;margin-bottom:35px;}
+  .abschnitt-titel h2 {font-size:34px;color:var(--blau-dunkel);margin-bottom:8px;}
+  .abschnitt-titel p {font-size:18px;color:#5a6b7d;}
+
+  /* ===== LEISTUNGEN (3D-Karten) ===== */
+  .tarif-container {
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+    perspective:1000px;
+  }
+  .tarif-card {
+    background:white;padding:30px 25px;border-radius:22px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.08);
+    text-align:center;
+    transform-style:preserve-3d;
+    transition:transform .15s ease-out, box-shadow .3s;
+    will-change:transform;
+  }
+  .tarif-card:hover {box-shadow:0 25px 50px rgba(0,90,170,0.20);}
+  .tarif-card img {
+    width:130px;margin-bottom:15px;
+    transform:translateZ(40px);
+    filter:drop-shadow(0 12px 14px rgba(0,0,0,0.18));
+  }
+  .tarif-card h3 {color:var(--blau);font-size:24px;margin-bottom:10px;transform:translateZ(25px);}
+  .tarif-card p {font-size:16px;color:#4a5a6a;margin-bottom:24px;min-height:48px;}
+  .tarif-btn {
+    display:block;width:100%;padding:14px;border-radius:12px;
+    font-size:17px;font-weight:700;color:white;
     background:linear-gradient(90deg,#0077cc,#00aaff);
-    transition:0.3s;
+    transform:translateZ(20px);
+    transition:background .3s;
   }
   .tarif-btn:hover {background:linear-gradient(90deg,#005fa3,#0099dd);}
+
+  /* ===== SO FUNKTIONIERT'S ===== */
+  .schritte {display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:schritt;}
+  .schritt {
+    background:white;border-radius:22px;padding:30px 25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.06);
+    position:relative;
+  }
+  .schritt::before {
+    counter-increment:schritt;content:counter(schritt);
+    position:absolute;top:-18px;left:25px;
+    width:44px;height:44px;border-radius:50%;
+    background:linear-gradient(135deg,#0077cc,#00aaff);color:white;
+    font-weight:700;font-size:22px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 18px rgba(0,119,204,0.35);
+  }
+  .schritt h3 {margin:14px 0 8px;color:var(--blau-dunkel);font-size:21px;}
+  .schritt p {color:#4a5a6a;font-size:16px;}
+
+  /* ===== CTA-BOX ===== */
+  .cta-box {
+    background:white;border-radius:26px;padding:40px;
+    display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap;
+    box-shadow:0 15px 40px rgba(0,0,0,0.08);
+    border:2px solid var(--hell);
+  }
+  .cta-box h2 {font-size:30px;color:var(--blau-dunkel);}
+  .cta-box p {color:#5a6b7d;font-size:18px;}
+  .cta-box .btn-blau {background:var(--blau);color:white;box-shadow:0 10px 25px rgba(0,119,204,0.35);}
+  .cta-box .btn-gruen {background:#25d366;color:white;box-shadow:0 10px 25px rgba(37,211,102,0.35);}
+
+  /* ===== SCROLL-ANIMATION ===== */
+  .einblenden {opacity:0;transform:translateY(30px);transition:opacity .7s ease, transform .7s ease;}
+  .einblenden.sichtbar {opacity:1;transform:none;}
+
+  /* ===== MOBILE LEISTE ===== */
+  .mobil-leiste {display:none;}
+
+  @media(max-width:850px){
+    .hero {margin-top:140px;padding:0 12px;}
+    .hero-inner {grid-template-columns:1fr;gap:10px;padding:24px 20px 34px;text-align:center;}
+    .hero h1 {font-size:34px;}
+    .hero p.lead {font-size:18px;margin-left:auto;margin-right:auto;}
+    .hero-buttons {justify-content:center;}
+    .hero-bild {order:-1;}
+    .hero-bild img {max-width:150px;}
+    .vorteile {grid-template-columns:1fr 1fr;padding:0 20px;}
+    .tarif-container,.schritte {grid-template-columns:1fr;}
+    .schritte {gap:34px;}
+    .cta-box {padding:28px;text-align:center;justify-content:center;}
+    .mobil-leiste {
+      display:grid;grid-template-columns:1fr 1fr;gap:10px;
+      position:fixed;left:0;right:0;bottom:0;z-index:999;
+      padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+      background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);
+      box-shadow:0 -6px 20px rgba(0,0,0,0.10);
+    }
+    .mobil-leiste a {
+      display:flex;align-items:center;justify-content:center;gap:8px;
+      padding:13px;border-radius:12px;font-weight:700;font-size:17px;color:white;
+    }
+    .mobil-leiste .anrufen {background:var(--blau);}
+    .mobil-leiste .whatsapp {background:#25d366;}
+    body {padding-bottom:80px;}
+  }
+  @media(max-width:420px){
+    .vorteil {font-size:14px;padding:12px;}
+    .vorteil span.icon {width:34px;height:34px;font-size:18px;}
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bild img {animation:none;}
+    .einblenden {opacity:1;transform:none;transition:none;}
+    .tarif-card {transition:none;}
+  }
 </style>
 </head>
 <body>
@@ -147,37 +288,109 @@
   </div>
 </div>
 
-<!-- CONTENT -->
-<div class="welcome-area">
-  <h1>Willkommen</h1>
-  <p>Alles, was Ihren Umzug leichter macht – wählen Sie Ihren Service und legen wir los!</p>
-    <!-- Hier soll der Rabatt erscheinen -->
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="hero-badge">📍 Trier &amp; Umgebung</span>
+      <h1>Ihr Umzug in Trier – stressfrei &amp; fair</h1>
+      <p class="lead">Umzugshilfe, Möbelmontage und Transporte von einem motivierten Team. Angebot in wenigen Minuten online anfragen.</p>
+      <div class="hero-buttons">
+        <a class="btn btn-weiss" href="#leistungen">Jetzt Angebot anfordern</a>
+        <a class="btn btn-rahmen" href="tel:+491782550568">📞 Anrufen</a>
+      </div>
+    </div>
+    <div class="hero-bild">
+      <img src="Img/Transport.png" alt="Studies Umzugstransporter" width="360" height="360">
+    </div>
+  </div>
+</section>
+
+<!-- VORTEILE -->
+<div class="vorteile">
+  <div class="vorteil einblenden"><span class="icon">💪</span>Zuverlässige Helfer</div>
+  <div class="vorteil einblenden"><span class="icon">🚐</span>Transporter bis 3,5 t</div>
+  <div class="vorteil einblenden"><span class="icon">🛠️</span>Werkzeug inklusive</div>
+  <div class="vorteil einblenden"><span class="icon">💶</span>Faire Preise</div>
+</div>
+
+<!-- Hier soll der Rabatt erscheinen -->
+<div class="abschnitt" style="margin-top:30px;">
   <div id="rabatt-hinweis"></div>
 </div>
 
-<div class="tarif-container">
-
-  <div class="tarif-card">
-    <h3>Umzug</h3>
-    <img src="Img/Umzug.png" alt="Umzug Symbol">
-    <p>Vom ersten Karton bis zur letzten Fahrt: Wir erledigen Ihren kompletten Umzug.</p>
-    <a class="tarif-btn" href="Unterseiten/Umzug.html">Mehr Infos</a>
+<!-- LEISTUNGEN -->
+<section class="abschnitt" id="leistungen">
+  <div class="abschnitt-titel einblenden">
+    <h2>Unsere Leistungen</h2>
+    <p>Wählen Sie Ihren Service – wir erstellen Ihnen ein passendes Angebot.</p>
   </div>
+  <div class="tarif-container">
 
-  <div class="tarif-card">
-    <h3>Möbel Ab-/Aufbau</h3>
-    <img src="Img/aufbau.png" alt="Aufbau Symbol">
-    <p>Sie bringen die Möbel, wir bringen das Werkzeug. Schnell, sauber, fertig.</p>
-    <a class="tarif-btn" href="Unterseiten/MoebelAufbau.html">Mehr Infos</a>
+    <div class="tarif-card einblenden">
+      <img src="Img/Umzug.png" alt="Umzug Symbol" width="130" height="130">
+      <h3>Umzug</h3>
+      <p>Vom ersten Karton bis zur letzten Fahrt: Wir erledigen Ihren kompletten Umzug.</p>
+      <a class="tarif-btn" href="Unterseiten/Umzug.html">Umzug anfragen</a>
+    </div>
+
+    <div class="tarif-card einblenden">
+      <img src="Img/aufbau.png" alt="Möbelmontage Symbol" width="130" height="130">
+      <h3>Möbel Ab-/Aufbau</h3>
+      <p>Sie bringen die Möbel, wir bringen das Werkzeug. Schnell, sauber, fertig.</p>
+      <a class="tarif-btn" href="Unterseiten/MoebelAufbau.html">Montage anfragen</a>
+    </div>
+
+    <div class="tarif-card einblenden">
+      <img src="Img/Transport.png" alt="Transport Symbol" width="130" height="130">
+      <h3>Transport</h3>
+      <p>Transportservice mit Sprinter und Fahrer – auch für einzelne Möbelstücke.</p>
+      <a class="tarif-btn" href="Unterseiten/Transport.html">Transport anfragen</a>
+    </div>
+
   </div>
+</section>
 
-  <div class="tarif-card">
-    <h3>Transport</h3>
-    <img src="Img/Transport.png" alt="Transport Symbol">
-    <p>Transportservice mit Sprinter und Fahrer, ohne Tagesarbeit.</p>
-    <a class="tarif-btn" href="Unterseiten/Transport.html">Mehr Infos</a>
+<!-- SO FUNKTIONIERT'S -->
+<section class="abschnitt">
+  <div class="abschnitt-titel einblenden">
+    <h2>So einfach geht's</h2>
+    <p>In drei Schritten zu Ihrem Umzug.</p>
   </div>
+  <div class="schritte">
+    <div class="schritt einblenden">
+      <h3>Service wählen</h3>
+      <p>Wählen Sie Umzug, Möbelmontage oder Transport und geben Sie Ihre Daten ein.</p>
+    </div>
+    <div class="schritt einblenden">
+      <h3>Angebot erhalten</h3>
+      <p>Wir prüfen Ihre Angaben und senden Ihnen schnellstmöglich ein Angebot per E-Mail.</p>
+    </div>
+    <div class="schritt einblenden">
+      <h3>Wir packen an</h3>
+      <p>Am vereinbarten Termin sind wir pünktlich da – Sie lehnen sich zurück.</p>
+    </div>
+  </div>
+</section>
 
+<!-- CTA -->
+<section class="abschnitt">
+  <div class="cta-box einblenden">
+    <div>
+      <h2>Fragen? Wir sind für Sie da.</h2>
+      <p>Rufen Sie uns an oder schreiben Sie uns direkt auf WhatsApp.</p>
+    </div>
+    <div class="hero-buttons">
+      <a class="btn btn-blau" href="tel:+491782550568">📞 0178 2550568</a>
+      <a class="btn btn-gruen" href="https://wa.me/491782550568" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- MOBILE LEISTE -->
+<div class="mobil-leiste">
+  <a class="anrufen" href="tel:+491782550568">📞 Anrufen</a>
+  <a class="whatsapp" href="https://wa.me/491782550568" target="_blank" rel="noopener">💬 WhatsApp</a>
 </div>
 
 <!-- FOOTER -->
@@ -209,6 +422,28 @@
     navLinks.classList.toggle('active');
     menuButton.classList.toggle('open');
   });
+
+  // Elemente beim Scrollen weich einblenden
+  const beobachter = new IntersectionObserver((eintraege) => {
+    eintraege.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('sichtbar'); beobachter.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.einblenden').forEach(el => beobachter.observe(el));
+
+  // Leichter 3D-Effekt der Karten (nur mit Maus, nicht auf dem Handy)
+  const bewegungOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (bewegungOk && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.tarif-card').forEach(karte => {
+      karte.addEventListener('mousemove', (ev) => {
+        const r = karte.getBoundingClientRect();
+        const x = (ev.clientX - r.left) / r.width - 0.5;
+        const y = (ev.clientY - r.top) / r.height - 0.5;
+        karte.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateY(-6px)`;
+      });
+      karte.addEventListener('mouseleave', () => { karte.style.transform = ''; });
+    });
+  }
 </script>
 
 <!-- Firebase SDK -->
