@@ -269,6 +269,11 @@ async function getDistance(vonAdresse, nachAdresse) {
   }
 }
 
+// ===== Preis-Einstellungen =====
+const STUNDENLOHN = 35; // € pro Stunde und pro Helfer
+const HELFER = 2;       // Anzahl Helfer beim Transport
+const KM_PREIS = 1;     // € pro km
+
 async function calculatePrice() {
   console.log('📄 Starte Transport-Berechnung...');
   console.log('Daten:', data);
@@ -307,8 +312,9 @@ async function calculatePrice() {
     // Home→Von: nur einmal (Hinfahrt zum Startort)
     // Von→Nach: × Anzahl Fahrten (mehrere Touren zwischen Auflade- und Abladeplatz)
     // Nach→Home: nur einmal (Rückfahrt nach Hause)
-    const gesamtKm = distHomeVon + (distVonNach * anzahlFahrten) + distNachHome;
-    const kmKosten = gesamtKm * 0.85;
+    // Leerfahrten zurück zum Startort zwischen den Fahrten mitrechnen
+    const gesamtKm = distHomeVon + distVonNach * (anzahlFahrten * 2 - 1) + distNachHome;
+    const kmKosten = gesamtKm * KM_PREIS;
     
     data.distanceHomeVon = distHomeVon.toFixed(2);
     data.distanceVonNach = distVonNach.toFixed(2);
@@ -327,14 +333,16 @@ async function calculatePrice() {
   console.log(`💵 Startpreis (${data.tag_typ}): ${startpreis}€`);
   
   const arbeitsstunden = parseFloat(data.arbeitsstunden) || 1;
-  const stundenKosten = arbeitsstunden * 25;
+  const stundenKosten = arbeitsstunden * STUNDENLOHN * HELFER;
   console.log(`⏱️ Arbeitsstunden: ${arbeitsstunden} Std. = ${stundenKosten}€`);
   
   const gesamtpreis = startpreis + stundenKosten + parseFloat(data.kmKosten || 0);
   
   data.startpreis = startpreis;
+  data.helfer = HELFER;
   data.stundenKosten = isFinite(stundenKosten) ? stundenKosten.toFixed(2) : '0.00';
-  data.totalPrice = isFinite(gesamtpreis) ? gesamtpreis.toFixed(2) : null;
+  const streckeOk = distHomeVon !== null && distVonNach !== null && distNachHome !== null;
+  data.totalPrice = streckeOk && isFinite(gesamtpreis) ? gesamtpreis.toFixed(2) : null;
   
   console.log('✅ Berechnung abgeschlossen. Gesamtpreis:', data.totalPrice, '€');
   
@@ -371,6 +379,12 @@ async function displayData() {
     <div class="label-group">
       <strong>⏱️ Gebuchte Arbeitsstunden:</strong> ${calculatedData.arbeitsstunden} Std.
     </div>
+    <div class="label-group">
+      <strong>👷 Helfer:</strong> ${calculatedData.helfer}
+    </div>
+    <div class="label-group">
+      <strong>📍 Gesamt-KM:</strong> ${calculatedData.gesamtKm} km
+    </div>
 
     <div class="price-section">
       <h3>💰 Gesamtpreis</h3>
@@ -392,7 +406,7 @@ document.getElementById('confirm').onclick = () => location.href = 'kontakt3.htm
 displayData();
 </script>
 
-<script src="../sprache.js?v=20261208b"></script>
+<script src="../sprache.js?v=20261208c"></script>
 </body>
 </html>
 

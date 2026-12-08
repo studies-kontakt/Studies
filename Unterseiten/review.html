@@ -171,92 +171,126 @@ function getQueryData() {
   return data;
 }
 
-function calculateTrips(groesse) {
-  const g = Number(groesse) || 0;
-  return g > 0 ? Math.ceil(g / 20) : 1;
+// ===== Preis-Einstellungen =====
+const STUNDENLOHN = 35;        // € pro Stunde und pro Helfer
+const KM_PREIS = 1;            // € pro km (Transporter, und Extra-Auto ab 4 Helfern)
+const QM_PRO_LADUNG = 20;      // m² pro Ladung
+const MIN_STUNDEN = 2;         // Mindestdauer
+const MOEBEL_PREIS_STUECK = 20; // € pro Möbelstück (Auf-/Abbau im Umzug)
+
+function anzahlHelfer(qm) {
+  if (qm >= 80) return 4;
+  if (qm >= 40) return 3;
+  return 2;
 }
 
+function calculateTrips(groesse) {
+  const g = Number(groesse) || 0;
+  return g > 0 ? Math.ceil(g / QM_PRO_LADUNG) : 1;
+}
+
+function etageZahl(e) {
+  return Math.max(0, parseInt(e) || 0); // "EG" = 0
+}
+
+// Gibt {km, std} zurück oder null, wenn die Strecke nicht berechnet werden konnte
 async function getDistance(vonAdresse, nachAdresse) {
-  if (!vonAdresse || !nachAdresse) return 0;
+  if (!vonAdresse || !nachAdresse) return null;
   const apiKey = 'eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6IjZhMzUxMGQyMDMzODRhNzNiY2ExYmFiYjRjYTRhYTRkIiwiaCI6Im11cm11cjY0In0=';
   try {
-    let res = await fetch(`https://api.heigit.org/pelias/v1/search?api_key=${apiKey}&text=${encodeURIComponent(vonAdresse)}`);
-    if (!res.ok) throw new Error('Geocoding fehlgeschlagen');
-    let data = await res.json();
-    if (!data.features || data.features.length === 0) throw new Error('Adresse nicht gefunden');
-    const vonCoords = data.features[0].geometry.coordinates;
-
-    res = await fetch(`https://api.heigit.org/pelias/v1/search?api_key=${apiKey}&text=${encodeURIComponent(nachAdresse)}`);
-    if (!res.ok) throw new Error('Geocoding fehlgeschlagen');
-    data = await res.json();
-    if (!data.features || data.features.length === 0) throw new Error('Adresse nicht gefunden');
-    const nachCoords = data.features[0].geometry.coordinates;
-
-    res = await fetch('https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson', {
+    const coords = [];
+    for (const adr of [vonAdresse, nachAdresse]) {
+      const res = await fetch(`https://api.heigit.org/pelias/v1/search?api_key=${apiKey}&text=${encodeURIComponent(adr)}`);
+      if (!res.ok) throw new Error('Geocoding fehlgeschlagen');
+      const d = await res.json();
+      if (!d.features || d.features.length === 0) throw new Error('Adresse nicht gefunden');
+      coords.push(d.features[0].geometry.coordinates);
+    }
+    const res = await fetch('https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson', {
       method:'POST',
       headers:{'Authorization':apiKey,'Content-Type':'application/json'},
-      body:JSON.stringify({coordinates:[vonCoords,nachCoords]})
+      body:JSON.stringify({coordinates:coords})
     });
     if (!res.ok) throw new Error('Routing fehlgeschlagen');
-    data = await res.json();
-    if (!data.features || !data.features[0] || !data.features[0].properties || !data.features[0].properties.summary) throw new Error('Keine Route');
-    const distanceMeters = data.features[0].properties.summary.distance;
-    return isFinite(distanceMeters) ? distanceMeters / 1000 : 0;
+    const d = await res.json();
+    const sum = d.features && d.features[0] && d.features[0].properties && d.features[0].properties.summary;
+    if (!sum) throw new Error('Keine Route');
+    const km = (sum.distance || 0) / 1000;
+    const std = (sum.duration || 0) / 3600;
+    return isFinite(km) && isFinite(std) ? { km, std } : null;
   } catch(e) {
     console.error('Fehler bei Entfernungsberechnung:', e);
-    return 0;
+    return null;
   }
 }
 
 async function calculatePrice(data) {
-  let price = 80;
-  
-  price += (Number(data.zimmer_auszug) || 0) * 50;
-  price += (Number(data.groesse_auszug) || 0) * 2;
-  if (data.aufzug_auszug === 'Nein') price += 20;
-  price += (parseInt(data.etage_auszug) || 0) * 5;
-
-  price += (Number(data.zimmer_einzug) || 0) * 50;
-  price += (Number(data.groesse_einzug) || 0) * 2;
-  if (data.aufzug_einzug === 'Nein') price += 20;
-  price += (parseInt(data.etage_einzug) || 0) * 5;
-
-  const groesse = Number(data.groesse_auszug) || 0;
-  const trips = calculateTrips(groesse);
+  // Größe der Wohnung (Auszug), sonst Einzug
+  const qm = Number(data.groesse_auszug) || Number(data.groesse_einzug) || 0;
+  const helfer = anzahlHelfer(qm);
+  const ladungen = calculateTrips(qm);
 
   const home = 'Herzogenbuscherstraße 1d, 54292 Trier';
   const auszug = [data.von_strasse, data.von_hausnr, data.von_plz, data.von_stadt].filter(Boolean).join(' ');
   const einzug = [data.nach_strasse, data.nach_hausnr, data.nach_plz, data.nach_stadt].filter(Boolean).join(' ');
 
-  const distanceHomeToAuszug = await getDistance(home, auszug) || 0;
-  const distanceAuszugToEinzug = await getDistance(auszug, einzug) || 0;
-  const distanceEinzugToHome = await getDistance(einzug, home) || 0;
+  const hinweg = await getDistance(home, auszug);       // Home → Auszug
+  const strecke = await getDistance(auszug, einzug);    // Auszug → Einzug
+  const rueckweg = await getDistance(einzug, home);     // Einzug → Home
 
-  const kmPreis = 0.83;
-  const gesamtKM = distanceHomeToAuszug + (distanceAuszugToEinzug * trips) + distanceEinzugToHome;
-  price += gesamtKM * kmPreis;
+  // Alle Fahrten: Anfahrt, jede Ladung hin, leer zurück zur nächsten Ladung, Heimfahrt
+  const fahrtenStrecke = ladungen * 2 - 1;
 
+  // Arbeitszeit: 2 Std. Grundzeit + 1 Std. pro 20 m² (Be- und Entladen)
+  let stunden = 2 + qm / QM_PRO_LADUNG;
+  // +15 Min. pro Etage ohne Aufzug
+  if (data.aufzug_auszug === 'Nein') stunden += etageZahl(data.etage_auszug) * 0.25;
+  if (data.aufzug_einzug === 'Nein') stunden += etageZahl(data.etage_einzug) * 0.25;
+
+  let fahrStunden = 0;
+  let gesamtKM = 0;
+  let extraAutoKM = 0;
+  const ok = hinweg && strecke && rueckweg;
+  if (ok) {
+    gesamtKM = hinweg.km + strecke.km * fahrtenStrecke + rueckweg.km;
+    fahrStunden = hinweg.std + strecke.std * fahrtenStrecke + rueckweg.std;
+    // Im Transporter fahren 3 Helfer mit; der 4. fährt mit eigenem Auto alle Strecken mit
+    if (helfer >= 4) extraAutoKM = gesamtKM;
+  }
+  stunden += fahrStunden;
+  stunden = Math.max(MIN_STUNDEN, Math.ceil(stunden * 2) / 2); // auf halbe Stunde aufrunden
+
+  const arbeitsKosten = helfer * STUNDENLOHN * stunden;
+  const kmKosten = (gesamtKM + extraAutoKM) * KM_PREIS;
+
+  // Möbel Auf-/Abbau (zusätzlich)
+  let moebelKosten = 0;
   if (data.moebel && data.moebel.length > 0) {
     let totalMoebel = 0;
     let totalMinuten = 0;
     data.moebel.forEach(m => {
       const menge = parseInt(m.menge) || 0;
       totalMoebel += menge;
-      let minutenProStueck = m.typ === 'Beides' ? 80 : 40;
-      totalMinuten += minutenProStueck * menge;
+      totalMinuten += (m.typ === 'Beides' ? 80 : 40) * menge;
     });
-    const moebelGrundpreis = totalMoebel * 20;
-    const geschaetzteStunden = Math.ceil((totalMinuten / 60) * 2) / 2;
-    const stundenLohn = geschaetzteStunden * 25;
-    price += moebelGrundpreis + stundenLohn;
-    data.moebelStunden = geschaetzteStunden;
+    const moebelStunden = Math.ceil((totalMinuten / 60) * 2) / 2;
+    moebelKosten = totalMoebel * MOEBEL_PREIS_STUECK + moebelStunden * STUNDENLOHN;
+    data.moebelStunden = moebelStunden;
   }
 
-  data.distanceKm = isFinite(distanceAuszugToEinzug) ? distanceAuszugToEinzug.toFixed(2) : '0.00';
-  data.gesamtKM = isFinite(gesamtKM) ? gesamtKM.toFixed(2) : '0.00';
-  data.trips = trips;
-  data.totalPrice = isFinite(price) ? price.toFixed(2) : null;
-  
+  const price = arbeitsKosten + kmKosten + moebelKosten;
+
+  data.helfer = helfer;
+  data.arbeitsStunden = stunden;
+  data.distanceKm = strecke ? strecke.km.toFixed(2) : '0.00';
+  data.gesamtKM = gesamtKM.toFixed(2);
+  data.extraAutoKM = extraAutoKM.toFixed(2);
+  data.trips = ladungen;
+  data.arbeitsKosten = arbeitsKosten.toFixed(2);
+  data.kmKosten = kmKosten.toFixed(2);
+  // Ohne berechnete Strecke kein Preis anzeigen (sonst zu niedrig)
+  data.totalPrice = ok && isFinite(price) ? price.toFixed(2) : null;
+
   return data;
 }
 
@@ -291,8 +325,10 @@ function displayData(data) {
     <div class="field"><span>Nach:</span> ${nach || '-'}</div>
     <div class="field"><span>Datum:</span> ${data.datum||'-'}</div>
     <div class="field"><span>Entfernung Auszug↔Einzug:</span> ${data.distanceKm} km</div>
-    <div class="field"><span>🚚 Anzahl Fahrten:</span> ${data.trips}x</div>
+    <div class="field"><span>🚚 Anzahl Ladungen:</span> ${data.trips}x</div>
     <div class="field"><span>📍 Gesamt-KM:</span> ${data.gesamtKM} km</div>
+    <div class="field"><span>👷 Helfer:</span> ${data.helfer}</div>
+    <div class="field"><span>⏱️ Geschätzte Dauer:</span> ${data.arbeitsStunden} Std.</div>
   </div>
   <div class="section">
     <h3>Auszug</h3>
@@ -338,7 +374,7 @@ function displayData(data) {
 })();
 </script>
 
-<script src="../sprache.js?v=20261208b"></script>
+<script src="../sprache.js?v=20261208c"></script>
 </body>
 </html>
 

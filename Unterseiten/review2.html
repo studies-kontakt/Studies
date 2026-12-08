@@ -210,7 +210,7 @@ async function getDistance(vonAdresse, nachAdresse) {
     return isFinite(distanceMeters) ? distanceMeters / 1000 : 0;
   } catch (e) {
     console.error('Fehler bei Entfernungsberechnung:', e);
-    return 0;
+    return null;
   }
 }
 
@@ -235,7 +235,9 @@ async function calculatePrice(data) {
   }
 
   // 2. ARBEITSSTUNDEN
-  const stundenlohn = 30;
+  const stundenlohn = 35; // € pro Stunde (1 Helfer)
+  const KM_PREIS = 1;   // € pro km
+  let streckeFehlt = false;
   let gesamtMinuten = 0;
   
   if (data.aufbauAbb === "Beides") {
@@ -269,26 +271,32 @@ async function calculatePrice(data) {
 
   if (data.aufbauAbb === "Beides") {
     // Strecke 1: Home → Adresse 1 (Aufbau)
-    const strecke1 = data.adresse1 ? (await getDistance(home, data.adresse1) || 0) : 0;
+    const s1 = data.adresse1 ? await getDistance(home, data.adresse1) : 0;
+    if (s1 === null) streckeFehlt = true;
+    const strecke1 = s1 || 0;
     // Strecke 2: Home → Adresse 2 (Abbau)
-    const strecke2 = data.adresse2 ? (await getDistance(home, data.adresse2) || 0) : 0;
+    const s2 = data.adresse2 ? await getDistance(home, data.adresse2) : 0;
+    if (s2 === null) streckeFehlt = true;
+    const strecke2 = s2 || 0;
     // Entfernung gesamt = Strecke 1 + Strecke 2
     entfernungGesamt = strecke1 + strecke2;
     data.strecke1 = strecke1.toFixed(2);
     data.strecke2 = strecke2.toFixed(2);
-    price += entfernungGesamt * 0.83; // Keine ×2, da zwei separate Fahrten
+    price += entfernungGesamt * KM_PREIS; // Keine ×2, da zwei separate Fahrten
   } else {
     // Einzelne Adresse: Hin- und Rückfahrt (×2)
-    const strecke = data.adresse1 ? (await getDistance(home, data.adresse1) || 0) : 0;
+    const s = data.adresse1 ? await getDistance(home, data.adresse1) : 0;
+    if (s === null) streckeFehlt = true;
+    const strecke = s || 0;
     entfernungGesamt = strecke;
-    price += entfernungGesamt * 2 * 0.83; // ×2 für Hin- und Rückfahrt
+    price += entfernungGesamt * 2 * KM_PREIS; // ×2 für Hin- und Rückfahrt
   }
 
   // Daten speichern
   data.anzahlMoebel = anzahlMoebel;
   data.abgerechneteStunden = abgerechneteStunden;
   data.entfernungGesamt = isFinite(entfernungGesamt) ? entfernungGesamt.toFixed(2) : '0.00';
-  data.totalPrice = isFinite(price) && price > 0 ? price.toFixed(2) : null;
+  data.totalPrice = !streckeFehlt && isFinite(price) && price > 0 ? price.toFixed(2) : null;
 
   return data;
 }
@@ -355,7 +363,7 @@ document.getElementById("confirm").onclick = () => location.href = "Kontakt2.htm
 render();
 </script>
 
-<script src="../sprache.js?v=20261208b"></script>
+<script src="../sprache.js?v=20261208c"></script>
 </body>
 </html>
 
