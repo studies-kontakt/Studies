@@ -3,7 +3,7 @@
   const box = document.querySelector('.flug');
   if (!box || !window.HTMLCanvasElement) return;
 
-  const W = 1017, H = 509;          // Bildgröße der Ebenen
+  const W = 1014, H = 510;          // Bildgröße der Ebenen
   const OBEN = 60, UNTEN = 110;     // Platz für Wellen, Flug und Schatten
 
   const lade = src => new Promise((ok, fehler) => {
