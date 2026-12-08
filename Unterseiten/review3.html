@@ -209,7 +209,7 @@ async function getDistance(vonAdresse, nachAdresse) {
   const apiKey = 'eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6IjZhMzUxMGQyMDMzODRhNzNiY2ExYmFiYjRjYTRhYTRkIiwiaCI6Im11cm11cjY0In0=';
   
   try {
-    let res = await fetch(`https://api.openrouteservice.org/geocode/search?api_key=${apiKey}&text=${encodeURIComponent(vonAdresse)}`);
+    let res = await fetch(`https://api.heigit.org/pelias/v1/search?api_key=${apiKey}&text=${encodeURIComponent(vonAdresse)}`);
     
     if (!res.ok) {
       throw new Error(`Geocoding fehlgeschlagen: ${res.status}`);
@@ -223,7 +223,7 @@ async function getDistance(vonAdresse, nachAdresse) {
     
     const vonCoords = geoData.features[0].geometry.coordinates;
 
-    res = await fetch(`https://api.openrouteservice.org/geocode/search?api_key=${apiKey}&text=${encodeURIComponent(nachAdresse)}`);
+    res = await fetch(`https://api.heigit.org/pelias/v1/search?api_key=${apiKey}&text=${encodeURIComponent(nachAdresse)}`);
     
     if (!res.ok) {
       throw new Error(`Geocoding fehlgeschlagen: ${res.status}`);
@@ -237,7 +237,7 @@ async function getDistance(vonAdresse, nachAdresse) {
     
     const nachCoords = geoData.features[0].geometry.coordinates;
 
-    res = await fetch('https://api.openrouteservice.org/v2/directions/driving-car/geojson', {
+    res = await fetch('https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson', {
       method: 'POST',
       headers: {
         'Authorization': apiKey,
