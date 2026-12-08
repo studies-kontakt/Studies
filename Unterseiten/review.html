@@ -30,7 +30,7 @@ a {text-decoration:none;color:inherit;}
 }
 
 h2 {
-  text-align:center;color:#0077cc;margin-bottom:20px;
+  text-align:center;color:#0d5c69;margin-bottom:20px;
 }
 
 .section {
@@ -61,12 +61,12 @@ button {
   padding:14px 20px;font-size:18px;font-weight:600;
   border:none;border-radius:12px;cursor:pointer;
   margin:10px 5px;
-  background:linear-gradient(90deg,#0077cc,#00aaff);
+  background:linear-gradient(90deg,#0d5c69,#139aa8);
   color:white;transition:0.3s;
 }
 
 button:hover {
-  background:linear-gradient(90deg,#005fa3,#0099dd);
+  background:linear-gradient(90deg,#094650,#118896);
 }
 
 button:active {transform:scale(0.97);}
@@ -77,13 +77,13 @@ button:active {transform:scale(0.97);}
 .loading {
   text-align:center;
   padding:40px;
-  color:#0077cc;
+  color:#0d5c69;
   font-size:18px;
 }
 
 .loading-spinner {
   border: 4px solid #f3f3f3;
-  border-top: 4px solid #0077cc;
+  border-top: 4px solid #0d5c69;
   border-radius: 50%;
   width: 40px;
   height: 40px;
@@ -319,7 +319,7 @@ function displayData(data) {
     <div class="field"><span>Zahlung durch:</span> ${data.zahlung||'-'}</div>
     <div class="field"><span>Transporter nötig:</span> ${data.transporter||'-'}</div>
   </div>
-  <div class="section" style="text-align:center;font-size:22px;font-weight:700;color:#0077cc;">
+  <div class="section" style="text-align:center;font-size:22px;font-weight:700;color:#0d5c69;">
     ${preisBadge}
   </div>
   `;
@@ -339,7 +339,6 @@ function displayData(data) {
 </script>
 
 <script src="../sprache.js"></script>
-<script src="../farbe.js"></script>
 </body>
 </html>
 

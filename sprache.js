@@ -455,11 +455,11 @@
     const css = document.createElement('style');
     css.textContent = `
       .right-menu{display:flex;align-items:center;justify-content:flex-end;gap:14px;}
-      .sprachwahl{display:inline-flex;background:#eef5fc;border:1px solid #cfe2f5;border-radius:999px;padding:3px;gap:2px;}
-      .sprachwahl button{border:0;background:transparent;color:#0a4f8f;font:700 14px/1 'Roboto Condensed',Arial,sans-serif;
+      .sprachwahl{display:inline-flex;background:#eef6f6;border:1px solid #cfe3e5;border-radius:999px;padding:3px;gap:2px;}
+      .sprachwahl button{border:0;background:transparent;color:#0d5c69;font:700 14px/1 'Roboto Condensed',Arial,sans-serif;
         padding:7px 10px;border-radius:999px;cursor:pointer;letter-spacing:.5px;transition:background .2s,color .2s;}
-      .sprachwahl button:hover{background:#dbeafa;}
-      .sprachwahl button[aria-pressed="true"]{background:#0077cc;color:#fff;box-shadow:0 2px 6px rgba(0,119,204,.35);}
+      .sprachwahl button:hover{background:#dceeee;}
+      .sprachwahl button[aria-pressed="true"]{background:#0d5c69;color:#fff;box-shadow:0 2px 6px rgba(13,92,105,.35);}
       @media(max-width:768px){.right-menu{gap:8px;}.sprachwahl button{padding:6px 7px;font-size:12px;}}
       @media(max-width:360px){.sprachwahl button{padding:5px 5px;font-size:11px;}}`;
     document.head.appendChild(css);

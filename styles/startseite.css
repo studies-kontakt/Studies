@@ -1,0 +1,40 @@
+/* Startseite – Farbkonzept Petrol & Gelb + Karten-Design */
+:root{--akzent:#ffc53d;--akzent-text:#1d1600;--petrol:#0d5c69;--petrol-hell:#139aa8;--petrol-dunkel:#073b44;}
+body{background:#f3f7f7;}
+.hero-inner{background:linear-gradient(135deg,#073b44 0%,#0d5c69 55%,#138091 100%)!important;}
+.hero-badge{background:rgba(255,197,61,0.18)!important;}
+.btn-weiss{background:var(--akzent)!important;color:var(--akzent-text)!important;}
+.schritt::before{background:var(--akzent)!important;color:var(--akzent-text)!important;box-shadow:none!important;}
+.mobil-leiste .anrufen{background:var(--akzent)!important;color:var(--akzent-text)!important;}
+.vorteil .icon{background:rgba(255,197,61,0.25)!important;color:var(--petrol);}
+.vorteil .icon svg{width:22px;height:22px;}
+
+/* Leistungen */
+.tarif-container{gap:20px!important;}
+.tarif-card{text-align:left!important;padding:28px 24px!important;border-radius:20px!important;
+  border:1px solid rgba(13,92,105,0.12);box-shadow:0 10px 30px rgba(7,59,68,0.08)!important;
+  position:relative;overflow:hidden;transition:transform .25s ease, box-shadow .25s ease, border-color .25s!important;}
+.tarif-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--akzent);opacity:0;transition:opacity .25s;}
+.tarif-card:hover{transform:translateY(-6px)!important;border-color:rgba(13,92,105,0.35);box-shadow:0 22px 45px rgba(7,59,68,0.18)!important;}
+.tarif-card:hover::before{opacity:1;}
+.tarif-card img{width:115px!important;align-self:flex-start!important;margin-bottom:12px!important;transform:none!important;}
+.tarif-card .emoji-icon{width:115px!important;height:115px!important;font-size:58px!important;margin:0 0 12px!important;
+  background:radial-gradient(circle at 35% 30%,#e6f3f4,#c9e6e9)!important;transform:none!important;}
+.tarif-card h3{color:var(--petrol-dunkel)!important;font-size:23px!important;transform:none!important;}
+.tarif-card p{min-height:0!important;margin-bottom:14px!important;}
+.karten-punkte{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:8px;}
+.karten-punkte li{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--petrol-dunkel);}
+.karten-punkte svg{width:18px;height:18px;flex-shrink:0;padding:3px;border-radius:50%;background:var(--akzent);color:var(--akzent-text);stroke-width:3;}
+.tarif-card .preis-hinweis{margin:-6px 0 16px!important;color:var(--petrol)!important;}
+.tarif-btn{display:flex!important;align-items:center;justify-content:center;gap:8px;transform:none!important;border-radius:12px!important;
+  background:linear-gradient(90deg,#0d5c69,#139aa8)!important;}
+.tarif-btn:hover{background:linear-gradient(90deg,#094650,#118896)!important;}
+.tarif-btn.wa{background:linear-gradient(90deg,#1ebe5d,#25d366)!important;}
+.tarif-btn .pfeil{width:18px;height:18px;transition:transform .2s;}
+.tarif-card:hover .tarif-btn .pfeil{transform:translateX(4px);}
+@media(max-width:850px){
+  .tarif-card{text-align:center!important;}
+  .tarif-card img{align-self:center!important;}
+  .tarif-card .emoji-icon{margin:0 auto 12px!important;}
+  .karten-punkte{justify-items:center;}
+}

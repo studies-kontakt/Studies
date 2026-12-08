@@ -61,7 +61,7 @@
 .menu-button div {
   width:100%;
   height:3px;
-  background:#0077cc;
+  background:#0d5c69;
   border-radius:2px;
   transition:0.3s;
 }
@@ -91,5 +91,5 @@
 }
 .Kopfzeile-Link:hover {
   background:#e0f0ff;
-  color:#0077cc;
+  color:#0d5c69;
 }
