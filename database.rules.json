@@ -4,7 +4,7 @@
     ".write": false,
     "rabattAktionen": {
       ".read": true,
-      ".write": "auth != null && auth.uid === 'HIER_ADMIN_UID_EINFUEGEN'",
+      ".write": "auth != null && auth.uid === 'NdHugRUgr0hkeDAUqkFz6GZxULw2'",
       "$aktionId": {
         ".validate": "newData.hasChildren(['titel', 'text', 'farbe', 'seiten', 'erstellt'])",
         "titel": { ".validate": "newData.isString() && newData.val().length <= 200" },
