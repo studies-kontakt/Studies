@@ -172,7 +172,7 @@ button:disabled {
 
 <!-- CONTENT -->
 <div class="center-content">
-  <h2>Kontaktdaten für Ihr Angebot</h2>
+  <h2>Kontaktdaten für Ihre Anfrage</h2>
   <p>Bitte überprüfen Sie Ihre Angaben und tragen Sie Ihre Kontaktdaten ein, um eine unverbindliche Angebotsanfrage für Ihren Umzug zu senden</p>
 
   <div class="form-container">
@@ -192,7 +192,7 @@ button:disabled {
     <input type="tel" id="telefon" placeholder="Ihre Telefonnummer" required>
     <div class="error-message" id="telefonError">Bitte geben Sie eine gültige Telefonnummer ein.</div>
 
-    <button id="sendBtn" onclick="sendMail()">Jetzt Angebotsanfrage senden</button>
+    <button id="sendBtn" onclick="sendMail()">Jetzt Anfrage senden</button>
   </div>
 </div>
 
@@ -402,14 +402,14 @@ ${escapeHTML((data.moebel && data.moebel.length > 0)
       console.error("Telegram API Antwort:", res);
       alert("❌ Fehler beim Versenden. Bitte versuchen Sie es später erneut.");
       btn.disabled = false;
-      btn.innerText = "Jetzt Angebotsanfrage senden";
+      btn.innerText = "Jetzt Anfrage senden";
     }
   })
   .catch(err => {
     console.error("Fehler:", err);
     alert("❌ Fehler beim Versenden. Bitte versuchen Sie es später erneut.");
     btn.disabled = false;
-    btn.innerText = "Jetzt Angebotsanfrage senden";
+    btn.innerText = "Jetzt Anfrage senden";
   });
 }
 
