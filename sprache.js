@@ -17,6 +17,8 @@
     ['Logo Mitte', 'Logo', 'Logo'],
 
     // Startseite – Hero
+    ['📍 Trier · Rheinland-Pfalz · Luxemburg ·', '📍 Trèves · Rhénanie-Palatinat · Luxembourg ·', '📍 Trier · Rhineland-Palatinate · Luxembourg ·'],
+    ['EU-weit', 'Toute l’UE', 'EU-wide'],
     ['📍 Trier · Rheinland-Pfalz · Luxemburg · 🇪🇺 EU-weit', '📍 Trèves · Rhénanie-Palatinat · Luxembourg · 🇪🇺 Toute l’UE', '📍 Trier · Rhineland-Palatinate · Luxembourg · 🇪🇺 EU-wide'],
     ['Ihr Umzug – stressfrei, sicher & fair', 'Votre déménagement – serein, sûr & équitable', 'Your move – stress-free, safe & fair'],
     ['Umzüge und Transporte von Trier aus in ganz Rheinland-Pfalz, nach Luxemburg und EU-weit. Für Privat- und Gewerbekunden: zuverlässig, sorgfältig und zu fairen Preisen.',

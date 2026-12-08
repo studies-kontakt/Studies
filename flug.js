@@ -5,7 +5,6 @@
 
   const W = 1017, H = 509;          // Bildgröße der Ebenen
   const OBEN = 60, UNTEN = 110;     // Platz für Wellen, Flug und Schatten
-  const FRONT_X = 460, HECK_X = 765, BODEN_Y = 372; // Räder des Transporters
 
   const lade = src => new Promise((ok, fehler) => {
     const i = new Image(); i.onload = () => ok(i); i.onerror = fehler; i.src = src;
@@ -33,10 +32,12 @@
     // Welle: läuft von vorn (links) nach hinten (rechts), an den Enden stärker
     function welle(x, t) {
       const u = x / W;
-      const rand = Math.max(0, Math.abs(u - 0.56) / 0.44);
-      const amp = 2.5 + 20 * Math.pow(rand, 1.7);
-      return amp * Math.sin(t * 2.4 - u * 9.5)
-        + 3 * Math.sin(t * 1.3 - u * 4 + 1.2) * (0.4 + rand);
+      // unter dem Transporter (u 0.2 – 0.87) bleibt der Teppich ruhig, die Enden flattern
+      const links = Math.max(0, (0.24 - u) / 0.24), rechts = Math.max(0, (u - 0.84) / 0.16);
+      const rand = Math.min(1, Math.max(links, rechts));
+      const amp = 1.2 + 24 * Math.pow(rand, 1.4);
+      return amp * Math.sin(t * 2.6 - u * 11)
+        + 5 * rand * Math.sin(t * 1.4 - u * 5 + 1.2);
     }
 
     // Windstreifen
@@ -54,13 +55,13 @@
     function bild(jetzt) {
       const dt = Math.min((jetzt - letzte) / 1000, 0.05); letzte = jetzt;
       const t = ruhig ? 0 : (jetzt - t0) / 1000;
-      const schweben = ruhig ? 0 : Math.sin(t * 0.9) * 14;        // auf und ab
-      const neigung = ruhig ? 0 : Math.sin(t * 0.9 + 0.8) * 0.018; // leichtes Kippen
+      const schweben = 0;
+      const neigung = 0;
 
       ctx.clearRect(0, 0, c.width, c.height);
 
       // Schatten am Boden (wird kleiner, wenn der Teppich steigt)
-      const s = 1 - (schweben + 14) / 28 * 0.22;
+      const s = 0.92 + Math.sin(t * 1.3) * 0.03;
       const sy = H + OBEN + 62;
       const g = ctx.createRadialGradient(W / 2, sy, 10, W / 2, sy, 360 * s);
       g.addColorStop(0, 'rgba(0,25,70,' + (0.42 * s) + ')');
@@ -103,13 +104,7 @@
       ctx.translate(-W / 2, -(OBEN + H / 2));
       ctx.drawImage(puffer, 0, 0);
 
-      // Transporter folgt dem Teppich unter seinen Rädern
-      const yV = welle(FRONT_X, t), yH = welle(HECK_X, t);
-      const winkel = Math.atan2(yH - yV, HECK_X - FRONT_X);
-      const mx = (FRONT_X + HECK_X) / 2, my = OBEN + BODEN_Y + (yV + yH) / 2;
-      ctx.translate(mx, my);
-      ctx.rotate(winkel);
-      ctx.translate(-mx, -(OBEN + BODEN_Y));
+      // Transporter steht fest auf dem Teppich
       ctx.drawImage(van, 0, OBEN);
       ctx.restore();
 
