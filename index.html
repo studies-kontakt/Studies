@@ -125,6 +125,12 @@
     animation:fahren 5s ease-in-out infinite;
   }
   .marken-bild .foto-badge {left:auto;right:0;bottom:30px;padding:10px 16px;}
+  .marken-bild {max-width:520px;}
+  .transporter3d {position:relative;width:100%;aspect-ratio:10/7;display:flex;align-items:center;justify-content:center;}
+  .transporter3d > img {width:70%;height:auto;filter:drop-shadow(0 35px 40px rgba(0,0,0,0.40));animation:fahren 5s ease-in-out infinite;}
+  .transporter3d canvas {position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;}
+  .transporter3d canvas:active {cursor:grabbing;}
+  .transporter3d.ist-3d > img {display:none;}
   @keyframes fahren {
     0%,100% {transform:perspective(800px) rotateY(-12deg) translateY(0);}
     50% {transform:perspective(800px) rotateY(6deg) translateY(-14px);}
@@ -315,7 +321,7 @@
     .hero-buttons {justify-content:center;}
     .hero-bild {order:-1;}
     .foto-rahmen {max-width:220px;}
-    .marken-bild {max-width:200px;}
+    .marken-bild {max-width:360px;margin:0 auto;}
     .marken-bild .foto-badge {right:-10px;bottom:10px;font-size:14px;}
     .foto-badge {left:-10px;bottom:14px;font-size:14px;}
     .foto-badge img {width:34px;height:34px;}
@@ -350,7 +356,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .foto-rahmen,.marken-bild > img {animation:none;}
+    .foto-rahmen,.transporter3d > img {animation:none;}
     .einblenden {opacity:1;transform:none;transition:none;}
     .tarif-card {transition:none;}
   }
@@ -394,13 +400,15 @@
       <h1>Ihr Umzug in Trier – stressfrei &amp; fair</h1>
       <p class="lead">Privat- und Gewerbeumzüge, Möbelmontage, Transporte und Entrümpelung – zuverlässig, sorgfältig und zu fairen Preisen. Preis direkt online berechnen und Anfrage senden.</p>
       <div class="hero-buttons">
-        <a class="btn btn-weiss" href="#leistungen">Jetzt Preis berechnen</a>
+        <a class="btn btn-weiss" href="#leistungen">⚡ Sofort-Preis in 1 Minute</a>
         <a class="btn btn-rahmen" href="https://wa.me/491782550568" target="_blank" rel="noopener">💬 WhatsApp</a>
       </div>
     </div>
     <div class="hero-bild">
       <div class="marken-bild">
-        <img src="Img/Transport.png" alt="Studies Transporter" width="500" height="500">
+        <div id="transporter3d" class="transporter3d" title="Zum Drehen ziehen">
+          <img src="Img/Transport.png" alt="Studies Transporter" width="500" height="500">
+        </div>
         <div class="foto-badge">🚐 Eigener Transporter</div>
       </div>
     </div>
@@ -432,21 +440,21 @@
       <img src="Img/Umzug.png" alt="Umzug Symbol" width="130" height="130">
       <h3>Umzug</h3>
       <p>Privat- oder Gewerbeumzug: Vom ersten Karton bis zur letzten Fahrt.</p>
-      <a class="tarif-btn" href="Unterseiten/Umzug.html">Preis berechnen</a>
+      <a class="tarif-btn" href="Unterseiten/Umzug.html">Kosten sofort ansehen →</a>
     </div>
 
     <div class="tarif-card einblenden">
       <img src="Img/aufbau.png" alt="Möbelmontage Symbol" width="130" height="130">
       <h3>Möbel Ab-/Aufbau</h3>
       <p>Sie bringen die Möbel, wir bringen das Werkzeug. Schnell, sauber, fertig.</p>
-      <a class="tarif-btn" href="Unterseiten/MoebelAufbau.html">Preis berechnen</a>
+      <a class="tarif-btn" href="Unterseiten/MoebelAufbau.html">Kosten sofort ansehen →</a>
     </div>
 
     <div class="tarif-card einblenden">
       <img src="Img/Transport.png" alt="Transport Symbol" width="130" height="130">
       <h3>Transport</h3>
       <p>Transportservice mit Sprinter und Fahrer – auch für einzelne Möbelstücke.</p>
-      <a class="tarif-btn" href="Unterseiten/Transport.html">Preis berechnen</a>
+      <a class="tarif-btn" href="Unterseiten/Transport.html">Kosten sofort ansehen →</a>
     </div>
 
     <div class="tarif-card einblenden">
@@ -597,5 +605,6 @@
 <script src="firebase-config.js"></script>
 <script src="rabatt-anzeige.js"></script>
 
+<script type="module" src="js/transporter-3d.js"></script>
 </body>
 </html>
