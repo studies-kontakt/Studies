@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Umzugshilfe Trier & Umzüge | Studies Umzüge</title>
 <meta property="og:title" content="Studies Umzüge – Umzugshilfe in Trier">
-<meta property="og:description" content="Umzug, Möbelmontage und Transporte in Trier und Umgebung. Jetzt Angebot online anfragen!">
+<meta property="og:description" content="Privat- und Gewerbeumzüge, Möbelmontage, Transporte und Entrümpelung in Trier und Umgebung. Jetzt anfragen!">
 <meta property="og:image" content="https://studies-service.de/Img/Logo.png">
 <meta property="og:url" content="https://studies-service.de/">
 <meta property="og:type" content="website">
@@ -163,13 +163,13 @@
 
   /* ===== ANSPRECHPARTNER ===== */
   .chef {
-    display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:center;
+    display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center;
     background:white;border-radius:28px;padding:36px;
     box-shadow:0 15px 40px rgba(0,0,0,0.08);
   }
   .chef-foto {perspective:900px;}
   .chef-foto img {
-    width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 20%;
+    width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;
     border-radius:22px;display:block;
     box-shadow:0 25px 45px rgba(0,60,120,0.25);
     transform:rotateY(8deg);
@@ -214,7 +214,7 @@
 
   /* ===== LEISTUNGEN (3D-Karten) ===== */
   .tarif-container {
-    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:22px;
     perspective:1000px;
   }
   .tarif-card {
@@ -222,6 +222,7 @@
     box-shadow:0 15px 35px rgba(0,0,0,0.08);
     text-align:center;
     transform-style:preserve-3d;
+    display:flex;flex-direction:column;
     transition:transform .15s ease-out, box-shadow .3s;
     will-change:transform;
   }
@@ -231,10 +232,21 @@
     transform:translateZ(40px);
     filter:drop-shadow(0 12px 14px rgba(0,0,0,0.18));
   }
+  .tarif-card .emoji-icon {
+    width:130px;height:130px;margin:0 auto 15px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:70px;
+    background:radial-gradient(circle at 35% 30%,#e8f4ff,#cfe6fb);
+    transform:translateZ(40px);
+    box-shadow:0 12px 20px rgba(0,80,150,0.15);
+  }
+  .tarif-card .preis-hinweis {display:block;font-size:14px;font-weight:700;color:#0a3d62;margin:-14px 0 16px;}
+  .tarif-btn.wa {background:linear-gradient(90deg,#1ebe5d,#25d366);}
+  .tarif-btn.wa:hover {background:linear-gradient(90deg,#17a34f,#1ebe5d);}
+  @media(max-width:1100px) and (min-width:851px){ .tarif-container {grid-template-columns:repeat(2,1fr);} }
   .tarif-card h3 {color:var(--blau);font-size:24px;margin-bottom:10px;transform:translateZ(25px);}
   .tarif-card p {font-size:16px;color:#4a5a6a;margin-bottom:24px;min-height:48px;}
   .tarif-btn {
-    display:block;width:100%;padding:14px;border-radius:12px;
+    display:block;width:100%;padding:14px;border-radius:12px;margin-top:auto;
     font-size:17px;font-weight:700;color:white;
     background:linear-gradient(90deg,#0077cc,#00aaff);
     transform:translateZ(20px);
@@ -272,6 +284,7 @@
   .cta-box p {color:#5a6b7d;font-size:18px;}
   .btn-blau-voll {background:var(--blau);color:white;box-shadow:0 10px 25px rgba(0,119,204,0.35);}
   .cta-box .btn-blau {background:var(--blau);color:white;box-shadow:0 10px 25px rgba(0,119,204,0.35);}
+  .btn-gruen {background:#25d366;color:white;box-shadow:0 10px 25px rgba(37,211,102,0.35);}
   .cta-box .btn-gruen {background:#25d366;color:white;box-shadow:0 10px 25px rgba(37,211,102,0.35);}
 
   /* ===== SCROLL-ANIMATION ===== */
@@ -295,7 +308,7 @@
     .galerie figure.gross {grid-column:span 2;grid-row:span 2;}
     .galerie figcaption {font-size:14px;padding:24px 10px 8px;}
     .chef {grid-template-columns:1fr;padding:24px;gap:24px;text-align:center;}
-    .chef-foto {max-width:240px;margin:0 auto;}
+    .chef-foto {max-width:200px;margin:0 auto;}
     .chef .zitat {text-align:left;}
     .vorteile {grid-template-columns:1fr 1fr;padding:0 20px;}
     .tarif-container,.schritte {grid-template-columns:1fr;}
@@ -362,17 +375,17 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-text">
-      <span class="hero-badge">📍 Trier &amp; Umgebung</span>
+      <span class="hero-badge">📍 Trier &amp; Umgebung · Privat &amp; Gewerbe</span>
       <h1>Ihr Umzug in Trier – stressfrei &amp; fair</h1>
-      <p class="lead">Umzugshilfe, Möbelmontage und Transporte – zuverlässig, sorgfältig und zu fairen Preisen. Angebot in wenigen Minuten online anfragen.</p>
+      <p class="lead">Privat- und Gewerbeumzüge, Möbelmontage, Transporte und Entrümpelung – zuverlässig, sorgfältig und zu fairen Preisen. Angebot in wenigen Minuten online anfragen.</p>
       <div class="hero-buttons">
         <a class="btn btn-weiss" href="#leistungen">Jetzt Angebot anfordern</a>
-        <a class="btn btn-rahmen" href="tel:+491782550568">📞 Anrufen</a>
+        <a class="btn btn-rahmen" href="https://wa.me/491782550568" target="_blank" rel="noopener">💬 WhatsApp</a>
       </div>
     </div>
     <div class="hero-bild">
       <div class="foto-rahmen">
-        <img src="Img/fotos/transporter-offen.webp" alt="Unser Transporter, bereit zum Beladen" width="762" height="770">
+        <img src="Img/fotos/transporter.webp" alt="Unser Transporter" width="1200" height="900">
         <div class="foto-badge"><img src="Img/Transport.png" alt="" width="44" height="44">Eigener Transporter</div>
       </div>
     </div>
@@ -381,7 +394,7 @@
 
 <!-- VORTEILE -->
 <div class="vorteile">
-  <div class="vorteil einblenden"><span class="icon">💪</span>Zuverlässige Helfer</div>
+  <div class="vorteil einblenden"><span class="icon">🏠</span>Privat &amp; Gewerbe</div>
   <div class="vorteil einblenden"><span class="icon">🚐</span>Transporter bis 3,5 t</div>
   <div class="vorteil einblenden"><span class="icon">🛠️</span>Werkzeug inklusive</div>
   <div class="vorteil einblenden"><span class="icon">💶</span>Faire Preise</div>
@@ -403,7 +416,7 @@
     <div class="tarif-card einblenden">
       <img src="Img/Umzug.png" alt="Umzug Symbol" width="130" height="130">
       <h3>Umzug</h3>
-      <p>Vom ersten Karton bis zur letzten Fahrt: Wir erledigen Ihren kompletten Umzug.</p>
+      <p>Privat- oder Gewerbeumzug: Vom ersten Karton bis zur letzten Fahrt.</p>
       <a class="tarif-btn" href="Unterseiten/Umzug.html">Umzug anfragen</a>
     </div>
 
@@ -421,6 +434,14 @@
       <a class="tarif-btn" href="Unterseiten/Transport.html">Transport anfragen</a>
     </div>
 
+    <div class="tarif-card einblenden">
+      <div class="emoji-icon" aria-hidden="true">♻️</div>
+      <h3>Entsorgung &amp; Entrümpelung</h3>
+      <p>Wohnung, Keller oder Büro: Wir räumen aus und entsorgen fachgerecht.</p>
+      <span class="preis-hinweis">Preis nach Anfrage – je nach Menge &amp; Auftrag</span>
+      <a class="tarif-btn wa" href="https://wa.me/491782550568?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Entsorgung%20%2F%20Entr%C3%BCmpelung." target="_blank" rel="noopener">💬 Per WhatsApp anfragen</a>
+    </div>
+
   </div>
 </section>
 
@@ -428,12 +449,12 @@
 <section class="abschnitt">
   <div class="abschnitt-titel einblenden">
     <h2>Einblicke in unsere Arbeit</h2>
-    <p>Sorgfältig verpackt, sicher verladen – so arbeiten wir.</p>
+    <p>Ob Privatumzug oder Gewerbe – sicher verladen, sauber erledigt.</p>
   </div>
   <div class="galerie">
-    <figure class="gross einblenden"><img src="Img/fotos/moebel-verpackt.webp" alt="Möbel in Folie und Decken verpackt im Transporter" loading="lazy" width="900" height="1200"><figcaption>Möbel sicher verpackt</figcaption></figure>
-    <figure class="breit2 einblenden"><img src="Img/fotos/transporter.webp" alt="Unser weißer Transporter" loading="lazy" width="1200" height="900"><figcaption>Unser Transporter</figcaption></figure>
-    <figure class="breit2 einblenden"><img src="Img/fotos/ladung-lkw.webp" alt="Ladung im Umzugs-LKW" loading="lazy" width="1200" height="675"><figcaption>Ordentlich verladen</figcaption></figure>
+    <figure class="gross einblenden"><img src="Img/fotos/gewerbeumzug.webp" alt="Gewerbeumzug: Edelstahl-Geräte gesichert im LKW" loading="lazy" width="900" height="1088"><figcaption>Auch für Gewerbe &amp; Gastronomie</figcaption></figure>
+    <figure class="breit2 einblenden"><img src="Img/fotos/ladung-lkw.webp" alt="Ordentlich verladene Möbel im Umzugs-LKW" loading="lazy" width="1200" height="675"><figcaption>Ordentlich verladen</figcaption></figure>
+    <figure class="breit2 einblenden"><img src="Img/fotos/ladungssicherung.webp" alt="Spanngurte zur Ladungssicherung" loading="lazy" width="900" height="833"><figcaption>Professionelle Ladungssicherung</figcaption></figure>
   </div>
 </section>
 
@@ -441,7 +462,7 @@
 <section class="abschnitt">
   <div class="chef einblenden">
     <div class="chef-foto">
-      <img src="Img/fotos/team-geschaeftsfuehrer.webp" alt="Obaida Al Khatib, Geschäftsführer von Studies Umzüge" loading="lazy" width="660" height="880">
+      <img src="Img/fotos/team-geschaeftsfuehrer.webp" alt="Obaida Al Khatib, Geschäftsführer von Studies Umzüge" loading="lazy" width="480" height="600">
     </div>
     <div>
       <span class="rolle">Ihr Ansprechpartner</span>
@@ -450,7 +471,7 @@
       <p>Als Geschäftsführer von Studies Umzüge kümmere ich mich selbst um Ihre Anfrage – von der ersten Nachricht bis zum letzten Karton.</p>
       <p class="zitat">„Ein Umzug ist Vertrauenssache. Wir behandeln Ihre Möbel so, als wären es unsere eigenen.“</p>
       <div class="hero-buttons" style="margin-top:20px;">
-        <a class="btn btn-blau-voll" href="tel:+491782550568">📞 Direkt anrufen</a>
+        <a class="btn btn-gruen" href="https://wa.me/491782550568" target="_blank" rel="noopener">💬 Schreiben Sie mir auf WhatsApp</a>
       </div>
     </div>
   </div>
@@ -484,18 +505,17 @@
   <div class="cta-box einblenden">
     <div>
       <h2>Fragen? Wir sind für Sie da.</h2>
-      <p>Rufen Sie uns an oder schreiben Sie uns direkt auf WhatsApp.</p>
+      <p>Schreiben Sie uns direkt auf WhatsApp – wir antworten schnell.</p>
     </div>
     <div class="hero-buttons">
-      <a class="btn btn-blau" href="tel:+491782550568">📞 0178 2550568</a>
-      <a class="btn btn-gruen" href="https://wa.me/491782550568" target="_blank" rel="noopener">💬 WhatsApp</a>
+            <a class="btn btn-gruen" href="https://wa.me/491782550568" target="_blank" rel="noopener">💬 WhatsApp</a>
     </div>
   </div>
 </section>
 
 <!-- MOBILE LEISTE -->
 <div class="mobil-leiste">
-  <a class="anrufen" href="tel:+491782550568">📞 Anrufen</a>
+  <a class="anrufen" href="#leistungen">📝 Angebot</a>
   <a class="whatsapp" href="https://wa.me/491782550568" target="_blank" rel="noopener">💬 WhatsApp</a>
 </div>
 
