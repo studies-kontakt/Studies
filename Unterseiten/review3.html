@@ -274,8 +274,8 @@ async function getDistance(vonAdresse, nachAdresse) {
 
 // ===== Preis-Einstellungen =====
 const STUNDENLOHN = 35; // € pro Stunde und pro Helfer
-const HELFER = 2;       // Anzahl Helfer beim Transport
-const KM_PREIS = 1;     // € pro km
+const HELFER = 1;       // Fahrer (35 €/Std.)
+const KM_PREIS = 0.5;   // € pro km
 const MIN_STUNDEN = 3;  // Mindestauftrag
 
 async function calculatePrice() {
@@ -333,7 +333,7 @@ async function calculatePrice() {
     console.log(`🚗 Gesamt: ${gesamtKm.toFixed(2)} km`);
   }
   
-  const startpreis = data.tag_typ === 'Wochenende' ? 300 : 100;
+  const startpreis = data.tag_typ === 'Wochenende' ? 250 : 100;
   console.log(`💵 Startpreis (${data.tag_typ}): ${startpreis}€`);
   
   // Mindestauftrag: 3 Stunden
