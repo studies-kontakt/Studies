@@ -1,6 +1,7 @@
 ﻿<!DOCTYPE html>
 <html lang="de">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin - Rabattaktionen</title>
@@ -13,6 +14,8 @@
 <!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="../firebase-config.js"></script>
 
 <style>
 * {margin:0;padding:0;box-sizing:border-box;}
@@ -281,23 +284,14 @@ textarea {
 </head>
 <body>
 
-<script>
-  // PASSWORTSCHUTZ
-  if (sessionStorage.getItem('adminLoggedIn') !== 'true') {
-    window.location.href = "admin-login.html";
-  }
-</script>
 
-<div class="container">
+<div class="container" id="adminInhalt" style="display:none;">
   <button class="btn btn-back" onclick="window.location.href='Impressum.html'">← Zurück zum Impressum</button>
+  <button class="btn btn-back" onclick="abmelden()">Abmelden</button>
 
   <h1>🎯 Rabattaktionen verwalten</h1>
   <p class="subtitle">Hier können Sie Rabattaktionen erstellen, die auf ausgewählten Seiten angezeigt werden.</p>
 
-  <!-- FIREBASE CONFIG WARNUNG -->
-  <div style="background:#fff3cd;padding:15px;border-radius:8px;margin-bottom:20px;border-left:4px solid #ffc107;color:#856404;">
-    <strong>⚠️ Wichtig:</strong> Bitte Firebase-Konfiguration unten im Code einfügen!
-  </div>
 
   <!-- NEUE AKTION ERSTELLEN -->
   <div class="form-section">
@@ -371,27 +365,18 @@ textarea {
 </div>
 
 <script>
-// ========================================
-// FIREBASE KONFIGURATION
-// ========================================
-const firebaseConfig = {
-  apiKey: "AIzaSyBNu_uK3SsALV12NZbDi_YhkKwBfaExCOU",
-  authDomain: "studies-a1902.firebaseapp.com",
-  databaseURL: "https://studies-a1902-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "studies-a1902",
-  storageBucket: "studies-a1902.firebasestorage.app",
-  messagingSenderId: "488227703018",
-  appId: "1:488227703018:web:81f9ca5ed7e62ecfcb6f93"
-};
-
-// Firebase initialisieren
-firebase.initializeApp(firebaseConfig);
+// Firebase wird in ../firebase-config.js initialisiert.
+// Schreiben ist nur für den angemeldeten Admin erlaubt (siehe database.rules.json).
 const database = firebase.database();
 const aktionenRef = database.ref('rabattAktionen');
 
 // ========================================
 // AKTIONEN LADEN
 // ========================================
+function esc(wert) {
+  return String(wert ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
 function ladeAktionen() {
   aktionenRef.on('value', (snapshot) => {
     const container = document.getElementById('aktionenContainer');
@@ -424,23 +409,27 @@ function ladeAktionen() {
     };
     
     container.innerHTML = aktionen.map(aktion => {
-      const [bg, textColor] = aktion.farbe.split(',');
-      const seitenText = aktion.seiten.map(s => seitenNamen[s]).join(', ');
+      const farbe = RABATT_FARBEN.includes(aktion.farbe) ? aktion.farbe : RABATT_FARBEN[0];
+      const [bg, textColor] = farbe.split(',');
+      const seitenText = esc((Array.isArray(aktion.seiten) ? aktion.seiten : []).map(s => seitenNamen[s] || s).join(', '));
+      const titel = esc(aktion.titel);
+      const text = esc(aktion.text);
+      const id = esc(aktion.id);
       
       return `
         <div class="aktion-item" style="border-left-color:${textColor}">
           <div class="aktion-header">
-            <div class="aktion-titel">${aktion.titel}</div>
-            <button class="btn btn-danger" onclick="loescheAktion('${aktion.id}')">🗑️ Löschen</button>
+            <div class="aktion-titel">${titel}</div>
+            <button class="btn btn-danger" onclick="loescheAktion('${id}')">🗑️ Löschen</button>
           </div>
-          <div class="aktion-text">${aktion.text}</div>
+          <div class="aktion-text">${text}</div>
           <div class="aktion-meta">
             <span class="aktion-badge">📅 ${new Date(aktion.erstellt).toLocaleDateString('de-DE')}</span>
             <span class="aktion-badge">📍 ${seitenText}</span>
           </div>
           <div class="preview-box" style="background:${bg};color:${textColor};padding:15px;border-radius:8px;margin-top:15px;">
-            <strong style="display:block;margin-bottom:5px;">${aktion.titel}</strong>
-            ${aktion.text}
+            <strong style="display:block;margin-bottom:5px;">${titel}</strong>
+            ${text}
           </div>
         </div>
       `;
@@ -481,7 +470,7 @@ function speichereAktion() {
   })
   .catch(error => {
     console.error('Fehler:', error);
-    alert('❌ Fehler beim Speichern!');
+    alert('❌ Fehler beim Speichern! (Keine Berechtigung? Bitte neu anmelden.)');
   });
 }
 
@@ -501,8 +490,21 @@ function loescheAktion(id) {
     });
 }
 
-// Beim Laden
-ladeAktionen();
+// ========================================
+// ANMELDUNG PRÜFEN
+// ========================================
+function abmelden() {
+  firebase.auth().signOut().then(() => { window.location.href = 'admin-login.html'; });
+}
+
+firebase.auth().onAuthStateChanged((user) => {
+  if (!user) {
+    window.location.href = 'admin-login.html';
+    return;
+  }
+  document.getElementById('adminInhalt').style.display = '';
+  ladeAktionen();
+});
 </script>
 
 </body>

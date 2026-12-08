@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Login - Studies Umzüge</title>
@@ -103,33 +104,41 @@ button:hover {
   <h1>Admin Login</h1>
   <p>Bitte melden Sie sich an, um fortzufahren.</p>
   
-  <div id="error" class="error-msg">Ungültiger Benutzername oder Passwort.</div>
+  <div id="error" class="error-msg">Ungültige E-Mail oder Passwort.</div>
   
   <form id="loginForm">
-    <label for="username">Benutzername</label>
-    <input type="text" id="username" required>
+    <label for="email">E-Mail</label>
+    <input type="email" id="email" autocomplete="username" required>
     
     <label for="password">Passwort</label>
-    <input type="password" id="password" required>
+    <input type="password" id="password" autocomplete="current-password" required>
     
     <button type="submit">Anmelden</button>
   </form>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="../firebase-config.js"></script>
 <script>
+// Anmeldung über Firebase Authentication. Es steht kein Passwort mehr im Code.
+const auth = firebase.auth();
+
+// Wer schon angemeldet ist, geht direkt weiter
+auth.onAuthStateChanged((user) => {
+  if (user) window.location.href = 'admin-rabatt.html';
+});
+
 document.getElementById('loginForm').addEventListener('submit', (e) => {
   e.preventDefault();
-  const user = document.getElementById('username').value;
+  const email = document.getElementById('email').value.trim();
   const pass = document.getElementById('password').value;
-  
-  // Einfache Prüfung (vom Benutzer gewünscht: Nutzername + Passwort)
-  // Standardmäßig: admin / Studies3813702
-  if (user === "admin" && pass === "Studies3813702") {
-    sessionStorage.setItem('adminLoggedIn', 'true');
-    window.location.href = 'admin-rabatt.html';
-  } else {
-    document.getElementById('error').style.display = 'block';
-  }
+  const error = document.getElementById('error');
+  error.style.display = 'none';
+
+  auth.signInWithEmailAndPassword(email, pass)
+    .then(() => { window.location.href = 'admin-rabatt.html'; })
+    .catch(() => { error.style.display = 'block'; });
 });
 </script>
 
