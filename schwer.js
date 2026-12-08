@@ -53,7 +53,7 @@
       '<input type="radio" id="schwer_nein" name="schwer" value="Nein" checked><label for="schwer_nein">Nein</label>' +
       '</div>' +
       '<div class="schwer-box" id="schwerBox" style="display:none">' +
-      '<p class="schwer-hinweis">Bitte Gegenstand und ungefähres Gewicht angeben. Aufpreis pro Gegenstand: ab 100 kg 50 €, über 150 kg 100 €, über 200 kg 150 €, über 250 kg 200 €.</p>' +
+      '<p class="schwer-hinweis">Bitte geben Sie an, welche schweren Gegenstände vorhanden sind und wie viel sie ungefähr wiegen.</p>' +
       '<div id="schwerListe"></div>' +
       '<button type="button" class="schwer-add" id="schwerAdd">+ Weiteren Gegenstand hinzufügen</button>' +
       '</div>';
@@ -87,9 +87,8 @@
   function uebersicht(liste) {
     if (!liste || !liste.length) return 'Keine';
     return liste.map(g => {
-      const a = aufpreisFuerGewicht(g.kg);
       const art = String(g.art).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-      return `• ${art} – ${g.kg} kg${a ? ` (+${a} €)` : ''}`;
+      return `• ${art} – ${g.kg} kg`;
     }).join('<br>');
   }
 
