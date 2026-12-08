@@ -46,6 +46,10 @@
     ['Möbelmontage Symbol', 'Icône montage de meubles', 'Furniture assembly icon'],
     ['Transport Symbol', 'Icône transport', 'Transport icon'],
 
+    ['Preis sofort online', 'Prix immédiat en ligne', 'Instant price online'],
+    ['Auch Einzelstücke', 'Même pour un seul objet', 'Single items too'],
+    ['Ausräumen & Abtransport', 'Vidage & enlèvement', 'Clearing & removal'],
+    ['Fachgerechte Entsorgung', 'Élimination conforme', 'Proper disposal'],
     // Galerie
     ['Einblicke in unsere Arbeit', 'Aperçu de notre travail', 'A look at our work'],
     ['Ob Privatumzug oder Gewerbe – sicher verladen, sauber erledigt.', 'Particulier ou entreprise – chargé en sécurité, travail soigné.', 'Private or business – safely loaded, neatly done.'],
