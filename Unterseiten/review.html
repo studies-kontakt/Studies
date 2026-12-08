@@ -151,6 +151,7 @@ button:active {transform:scale(0.97);}
   </div>
 </footer>
 
+<script src="../schwer.js?v=20261208c"></script>
 <script>
 const menuButton = document.getElementById('menuButton');
 const navLinks = document.getElementById('navLinks');
@@ -173,9 +174,11 @@ function getQueryData() {
 
 // ===== Preis-Einstellungen =====
 const STUNDENLOHN = 35;        // € pro Stunde und pro Helfer
-const KM_PREIS = 1;            // € pro km (Transporter, und Extra-Auto ab 4 Helfern)
+const KM_PREIS = 1;            // € pro km (Transporter, max. 3 Helfer fahren mit)
+const KM_PREIS_AUTO2 = 0.5;    // € pro km für das 2. Auto (Helfer 4 bis 8)
 const QM_PRO_LADUNG = 20;      // m² pro Ladung
-const MIN_STUNDEN = 2;         // Mindestdauer
+const M3_PRO_LADUNG = 15;      // m³ pro Ladung (14–16 m³)
+const MIN_STUNDEN = 3;         // Mindestauftrag: 3 Stunden
 const MOEBEL_PREIS_STUECK = 20; // € pro Möbelstück (Auf-/Abbau im Umzug)
 
 function anzahlHelfer(qm) {
@@ -228,7 +231,10 @@ async function calculatePrice(data) {
   // Größe der Wohnung (Auszug), sonst Einzug
   const qm = Number(data.groesse_auszug) || Number(data.groesse_einzug) || 0;
   const helfer = anzahlHelfer(qm);
-  const ladungen = calculateTrips(qm);
+  // Ladungen: nach Volumen (falls angegeben), sonst nach Wohnfläche
+  const volumen = Number(data.volumen) || 0;
+  const ladungenGenau = volumen > 0 ? volumen / M3_PRO_LADUNG : qm / QM_PRO_LADUNG;
+  const ladungen = Math.max(1, Math.ceil(ladungenGenau));
 
   const home = 'Herzogenbuscherstraße 1d, 54292 Trier';
   const auszug = [data.von_strasse, data.von_hausnr, data.von_plz, data.von_stadt].filter(Boolean).join(' ');
@@ -241,8 +247,8 @@ async function calculatePrice(data) {
   // Alle Fahrten: Anfahrt, jede Ladung hin, leer zurück zur nächsten Ladung, Heimfahrt
   const fahrtenStrecke = ladungen * 2 - 1;
 
-  // Arbeitszeit: 2 Std. Grundzeit + 1 Std. pro 20 m² (Be- und Entladen)
-  let stunden = 2 + qm / QM_PRO_LADUNG;
+  // Arbeitszeit: 2 Std. Grundzeit + 1 Std. pro Ladung (Be- und Entladen)
+  let stunden = 2 + ladungenGenau;
   // +15 Min. pro Etage ohne Aufzug
   if (data.aufzug_auszug === 'Nein') stunden += etageZahl(data.etage_auszug) * 0.25;
   if (data.aufzug_einzug === 'Nein') stunden += etageZahl(data.etage_einzug) * 0.25;
@@ -254,14 +260,15 @@ async function calculatePrice(data) {
   if (ok) {
     gesamtKM = hinweg.km + strecke.km * fahrtenStrecke + rueckweg.km;
     fahrStunden = hinweg.std + strecke.std * fahrtenStrecke + rueckweg.std;
-    // Im Transporter fahren 3 Helfer mit; der 4. fährt mit eigenem Auto alle Strecken mit
+    // Im Transporter fahren 3 Helfer mit; Helfer 4 bis 8 fahren zusammen im 2. Auto alle Strecken mit
     if (helfer >= 4) extraAutoKM = gesamtKM;
   }
   stunden += fahrStunden;
   stunden = Math.max(MIN_STUNDEN, Math.ceil(stunden * 2) / 2); // auf halbe Stunde aufrunden
 
   const arbeitsKosten = helfer * STUNDENLOHN * stunden;
-  const kmKosten = (gesamtKM + extraAutoKM) * KM_PREIS;
+  const kmKosten = gesamtKM * KM_PREIS + extraAutoKM * KM_PREIS_AUTO2;
+  const schwerAufpreis = SchwereGegenstaende.aufpreisSchwer(data.schwer);
 
   // Möbel Auf-/Abbau (zusätzlich)
   let moebelKosten = 0;
@@ -278,7 +285,7 @@ async function calculatePrice(data) {
     data.moebelStunden = moebelStunden;
   }
 
-  const price = arbeitsKosten + kmKosten + moebelKosten;
+  const price = arbeitsKosten + kmKosten + moebelKosten + schwerAufpreis;
 
   data.helfer = helfer;
   data.arbeitsStunden = stunden;
@@ -288,6 +295,7 @@ async function calculatePrice(data) {
   data.trips = ladungen;
   data.arbeitsKosten = arbeitsKosten.toFixed(2);
   data.kmKosten = kmKosten.toFixed(2);
+  data.schwerAufpreis = schwerAufpreis;
   // Ohne berechnete Strecke kein Preis anzeigen (sonst zu niedrig)
   data.totalPrice = ok && isFinite(price) ? price.toFixed(2) : null;
 
@@ -336,6 +344,7 @@ function displayData(data) {
     <div class="field"><span>Etage:</span> ${data.etage_auszug||'-'}</div>
     <div class="field"><span>Zimmer:</span> ${data.zimmer_auszug||'-'}</div>
     <div class="field"><span>Größe:</span> ${data.groesse_auszug||'-'} m²</div>
+    <div class="field"><span>Umzugsvolumen:</span> ${data.volumen ? data.volumen + ' m³' : '-'}</div>
     <div class="field"><span>Aufzug:</span> ${data.aufzug_auszug||'-'}</div>
   </div>
   <div class="section">
@@ -349,6 +358,10 @@ function displayData(data) {
   <div class="section">
     <h3>Möbel zum Auf-/Abbau</h3>
     ${moebelHTML}
+  </div>
+  <div class="section">
+    <h3>Schwere Gegenstände (über 100 kg)</h3>
+    <div class="field">${SchwereGegenstaende.uebersicht(data.schwer)}</div>
   </div>
   <div class="section">
     <h3>Zusatzoptionen</h3>

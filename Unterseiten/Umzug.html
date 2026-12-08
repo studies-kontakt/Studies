@@ -330,6 +330,10 @@ h3 {margin-bottom:12px;font-size:18px;color:#ffffff;}
     <label for="groesse_auszug">Größe (ca. m²):</label>
     <input id="groesse_auszug" type="number" min="1" placeholder="m²" required>
 
+    <label for="volumen">Umzugsvolumen in m³ (optional):</label>
+    <input id="volumen" type="number" min="1" step="0.5" placeholder="m³ (optional)">
+    <p class="volumen-hinweis" style="font-size:14px;color:#666;margin:-6px 0 14px;">Eine Ladung (Transporter) fasst ca. 14–16 m³. Wenn Sie Ihr Volumen kennen, tragen Sie es hier ein. Sonst berechnen wir nach der Wohnfläche.</p>
+
     <label>Aufzug vorhanden?</label>
     <div class="aufzug-gruppe">
       <input type="radio" id="aufzug_ja_auszug" name="aufzug_auszug" value="Ja"><label for="aufzug_ja_auszug">Ja</label>
@@ -409,6 +413,9 @@ h3 {margin-bottom:12px;font-size:18px;color:#ffffff;}
       <input type="radio" id="transporter_ja" name="transporter" value="Ja"><label for="transporter_ja">Ja</label>
       <input type="radio" id="transporter_nein" name="transporter" value="Nein"><label for="transporter_nein">Nein</label>
     </div>
+
+    <!-- SCHWERE GEGENSTÄNDE -->
+    <div id="schwerSection" style="margin-top:15px;"></div>
 
     <button class="submit-btn" id="absenden" type="button">Preis berechnen</button>
 
@@ -636,6 +643,9 @@ document.getElementById('absenden').addEventListener('click', () => {
     }
   });
 
+  const schwer = SchwereGegenstaende.lesen();
+  if (schwer === null) return;
+
   const data = {
     von_strasse: von_strasse.value.trim(),
     von_hausnr: von_hausnr.value.trim(),
@@ -653,6 +663,7 @@ document.getElementById('absenden').addEventListener('click', () => {
     etage_auszug: etage_auszug.value.trim(),
     zimmer_auszug: zimmer_auszug_input.value,
     groesse_auszug: groesse_auszug.value,
+    volumen: document.getElementById('volumen').value,
     aufzug_auszug: document.querySelector('input[name="aufzug_auszug"]:checked').value,
 
     wohnart_einzug: document.querySelector('input[name="wohnart_einzug"]:checked').value,
@@ -664,7 +675,8 @@ document.getElementById('absenden').addEventListener('click', () => {
     zahlung: document.querySelector('input[name="zahlung"]:checked').value,
     transporter: document.querySelector('input[name="transporter"]:checked').value,
 
-    moebel: JSON.stringify(moebelItems)
+    moebel: JSON.stringify(moebelItems),
+    schwer: schwer
   };
 
   sessionStorage.setItem('umzugData', JSON.stringify(data));
@@ -677,6 +689,8 @@ document.getElementById('absenden').addEventListener('click', () => {
 <script src="../firebase-config.js?v=20261208b"></script>
 <script src="../rabatt-anzeige.js?v=20261208b"></script>
 
+<script src="../schwer.js?v=20261208c"></script>
+<script>SchwereGegenstaende.einbauen(document.getElementById('schwerSection'));</script>
 <script src="../sprache.js?v=20261208c"></script>
 </body>
 </html>

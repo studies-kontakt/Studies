@@ -196,6 +196,7 @@ button {
   </div>
 </footer>
 
+<script src="../schwer.js?v=20261208c"></script>
 <script>
 const menuButton = document.getElementById('menuButton');
 const navLinks = document.getElementById('navLinks');
@@ -273,6 +274,7 @@ async function getDistance(vonAdresse, nachAdresse) {
 const STUNDENLOHN = 35; // € pro Stunde und pro Helfer
 const HELFER = 2;       // Anzahl Helfer beim Transport
 const KM_PREIS = 1;     // € pro km
+const MIN_STUNDEN = 3;  // Mindestauftrag
 
 async function calculatePrice() {
   console.log('📄 Starte Transport-Berechnung...');
@@ -332,11 +334,15 @@ async function calculatePrice() {
   const startpreis = data.tag_typ === 'Wochenende' ? 300 : 100;
   console.log(`💵 Startpreis (${data.tag_typ}): ${startpreis}€`);
   
-  const arbeitsstunden = parseFloat(data.arbeitsstunden) || 1;
+  // Mindestauftrag: 3 Stunden
+  const arbeitsstunden = Math.max(MIN_STUNDEN, parseFloat(data.arbeitsstunden) || 0);
+  data.arbeitsstunden = arbeitsstunden;
   const stundenKosten = arbeitsstunden * STUNDENLOHN * HELFER;
+  const schwerAufpreis = SchwereGegenstaende.aufpreisSchwer(data.schwer);
+  data.schwerAufpreis = schwerAufpreis;
   console.log(`⏱️ Arbeitsstunden: ${arbeitsstunden} Std. = ${stundenKosten}€`);
   
-  const gesamtpreis = startpreis + stundenKosten + parseFloat(data.kmKosten || 0);
+  const gesamtpreis = startpreis + stundenKosten + parseFloat(data.kmKosten || 0) + schwerAufpreis;
   
   data.startpreis = startpreis;
   data.helfer = HELFER;
@@ -378,6 +384,9 @@ async function displayData() {
     </div>
     <div class="label-group">
       <strong>⏱️ Gebuchte Arbeitsstunden:</strong> ${calculatedData.arbeitsstunden} Std.
+    </div>
+    <div class="label-group">
+      <strong>🏋️ Schwere Gegenstände:</strong><br>${SchwereGegenstaende.uebersicht(calculatedData.schwer)}
     </div>
     <div class="label-group">
       <strong>👷 Helfer:</strong> ${calculatedData.helfer}

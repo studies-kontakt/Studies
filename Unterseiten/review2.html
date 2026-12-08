@@ -263,6 +263,8 @@ async function calculatePrice(data) {
     abgerechneteStunden = volleStunden;
   }
   
+  // Mindestauftrag: 3 Stunden
+  abgerechneteStunden = Math.max(3, abgerechneteStunden);
   price += abgerechneteStunden * stundenlohn;
 
   // 3. ENTFERNUNGSKOSTEN
