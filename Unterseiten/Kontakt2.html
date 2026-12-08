@@ -280,7 +280,7 @@ ${escapeHTML(document.getElementById("reviewData").innerText)}
   .then(r => r.json())
   .then(res => {
     if (res && res.ok) {
-      alert("Ihre Anfrage wurde erfolgreich versendet. Wir werden alle Angaben prüfen und Ihre Anfrage schnellstmöglich per E-Mail bestätigen");
+      alert("Ihre Anfrage wurde erfolgreich versendet. Wir prüfen alle Angaben und melden uns schnellstmöglich bei Ihnen.");
       sessionStorage.clear();
       window.location.href = "Tanke.html";
     } else {

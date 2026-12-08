@@ -125,12 +125,19 @@
     animation:fahren 5s ease-in-out infinite;
   }
   .marken-bild .foto-badge {left:auto;right:0;bottom:30px;padding:10px 16px;}
-  .marken-bild {max-width:520px;}
-  .transporter3d {position:relative;width:100%;aspect-ratio:10/7;display:flex;align-items:center;justify-content:center;}
-  .transporter3d > img {width:70%;height:auto;filter:drop-shadow(0 35px 40px rgba(0,0,0,0.40));animation:fahren 5s ease-in-out infinite;}
-  .transporter3d canvas {position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y;}
-  .transporter3d canvas:active {cursor:grabbing;}
-  .transporter3d.ist-3d > img {display:none;}
+  .marken-bild {max-width:540px;}
+  .flug {animation:fliegen 6s ease-in-out infinite;transform-origin:50% 70%;}
+  .flug img {width:100%;height:auto;display:block;filter:drop-shadow(0 18px 22px rgba(0,20,60,0.35));}
+  .flug-schatten {
+    width:70%;height:22px;margin:18px auto 0;border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(0,20,60,0.45),rgba(0,20,60,0) 70%);
+    animation:schatten 6s ease-in-out infinite;
+  }
+  @keyframes fliegen {
+    0%,100% {transform:perspective(900px) translateY(0) rotateX(6deg) rotateY(-8deg) rotateZ(-1deg);}
+    50% {transform:perspective(900px) translateY(-18px) rotateX(2deg) rotateY(6deg) rotateZ(1.2deg);}
+  }
+  @keyframes schatten {0%,100% {transform:scale(1);opacity:1;} 50% {transform:scale(0.82);opacity:0.6;}}
   @keyframes fahren {
     0%,100% {transform:perspective(800px) rotateY(-12deg) translateY(0);}
     50% {transform:perspective(800px) rotateY(6deg) translateY(-14px);}
@@ -245,7 +252,7 @@
   }
   .tarif-card:hover {box-shadow:0 25px 50px rgba(0,90,170,0.20);}
   .tarif-card img {
-    width:130px;margin-bottom:15px;
+    width:130px;margin-bottom:15px;align-self:center;
     transform:translateZ(40px);
     filter:drop-shadow(0 12px 14px rgba(0,0,0,0.18));
   }
@@ -321,7 +328,7 @@
     .hero-buttons {justify-content:center;}
     .hero-bild {order:-1;}
     .foto-rahmen {max-width:220px;}
-    .marken-bild {max-width:360px;margin:0 auto;}
+    .marken-bild {max-width:340px;margin:0 auto;}
     .marken-bild .foto-badge {right:-10px;bottom:10px;font-size:14px;}
     .foto-badge {left:-10px;bottom:14px;font-size:14px;}
     .foto-badge img {width:34px;height:34px;}
@@ -356,7 +363,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .foto-rahmen,.transporter3d > img {animation:none;}
+    .foto-rahmen,.flug,.flug-schatten {animation:none;}
     .einblenden {opacity:1;transform:none;transition:none;}
     .tarif-card {transition:none;}
   }
@@ -396,20 +403,20 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-text">
-      <span class="hero-badge">📍 Trier &amp; Umgebung · Privat &amp; Gewerbe</span>
+      <span class="hero-badge">📍 Trier &amp; Region · 🇪🇺 EU-weit von und nach Trier</span>
       <h1>Ihr Umzug in Trier – stressfrei &amp; fair</h1>
-      <p class="lead">Privat- und Gewerbeumzüge, Möbelmontage, Transporte und Entrümpelung – zuverlässig, sorgfältig und zu fairen Preisen. Preis direkt online berechnen und Anfrage senden.</p>
+      <p class="lead">Umzüge und Transporte in Trier und der gesamten Region – sowie EU-weit von und nach Trier. Für Privat- und Gewerbekunden: zuverlässig, sorgfältig und zu fairen Preisen.</p>
       <div class="hero-buttons">
-        <a class="btn btn-weiss" href="#leistungen">⚡ Sofort-Preis in 1 Minute</a>
+        <a class="btn btn-weiss" href="#leistungen">Jetzt Preis berechnen</a>
         <a class="btn btn-rahmen" href="https://wa.me/491782550568" target="_blank" rel="noopener">💬 WhatsApp</a>
       </div>
     </div>
     <div class="hero-bild">
       <div class="marken-bild">
-        <div id="transporter3d" class="transporter3d" title="Zum Drehen ziehen">
-          <img src="Img/Transport.png" alt="Studies Transporter" width="500" height="500">
+        <div class="flug">
+          <img src="Img/fotos/transporter-teppich.webp" alt="Studies Transporter auf fliegendem Teppich" width="1017" height="509">
         </div>
-        <div class="foto-badge">🚐 Eigener Transporter</div>
+        <div class="flug-schatten" aria-hidden="true"></div>
       </div>
     </div>
   </div>
@@ -440,27 +447,27 @@
       <img src="Img/Umzug.png" alt="Umzug Symbol" width="130" height="130">
       <h3>Umzug</h3>
       <p>Privat- oder Gewerbeumzug: Vom ersten Karton bis zur letzten Fahrt.</p>
-      <a class="tarif-btn" href="Unterseiten/Umzug.html">Kosten sofort ansehen →</a>
+      <a class="tarif-btn" href="Unterseiten/Umzug.html">Preis berechnen</a>
     </div>
 
     <div class="tarif-card einblenden">
       <img src="Img/aufbau.png" alt="Möbelmontage Symbol" width="130" height="130">
       <h3>Möbel Ab-/Aufbau</h3>
       <p>Sie bringen die Möbel, wir bringen das Werkzeug. Schnell, sauber, fertig.</p>
-      <a class="tarif-btn" href="Unterseiten/MoebelAufbau.html">Kosten sofort ansehen →</a>
+      <a class="tarif-btn" href="Unterseiten/MoebelAufbau.html">Preis berechnen</a>
     </div>
 
     <div class="tarif-card einblenden">
       <img src="Img/Transport.png" alt="Transport Symbol" width="130" height="130">
       <h3>Transport</h3>
       <p>Transportservice mit Sprinter und Fahrer – auch für einzelne Möbelstücke.</p>
-      <a class="tarif-btn" href="Unterseiten/Transport.html">Kosten sofort ansehen →</a>
+      <a class="tarif-btn" href="Unterseiten/Transport.html">Preis berechnen</a>
     </div>
 
     <div class="tarif-card einblenden">
       <div class="emoji-icon" aria-hidden="true">♻️</div>
       <h3>Entsorgung &amp; Entrümpelung</h3>
-      <p>Wohnung, Keller oder Büro: Wir räumen aus und entsorgen fachgerecht.</p>
+      <p>Wir räumen aus, transportieren ab und entsorgen fachgerecht.</p>
       <span class="preis-hinweis">Preis nach Anfrage – je nach Menge &amp; Auftrag</span>
       <a class="tarif-btn wa" href="https://wa.me/491782550568?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Entsorgung%20%2F%20Entr%C3%BCmpelung." target="_blank" rel="noopener">💬 Per WhatsApp anfragen</a>
     </div>
@@ -493,10 +500,6 @@
       <p class="titel-gf">Geschäftsführer · Persönlich für Sie da</p>
       <p>Als Geschäftsführer von Studies kümmere ich mich selbst um Ihre Anfrage – von der ersten Nachricht bis zum letzten Karton.</p>
       <p class="zitat">„Ein Umzug ist Vertrauenssache. Wir behandeln Ihre Möbel so, als wären es unsere eigenen.“</p>
-      <div class="hero-buttons" style="margin-top:20px;">
-        <a class="btn btn-gruen" href="https://wa.me/491782550568" target="_blank" rel="noopener">💬 Schreiben Sie mir auf WhatsApp</a>
-        <a class="btn btn-rahmen-blau" href="mailto:studies.kontakt@gmail.com">✉️ E-Mail schreiben</a>
-      </div>
     </div>
   </div>
 </section>
@@ -515,7 +518,7 @@
     </div>
     <div class="schritt einblenden">
       <h3>Anfrage senden</h3>
-      <p>Sie senden uns Ihre Anfrage. Wir prüfen alle Angaben und bestätigen Ihnen den Auftrag per E-Mail.</p>
+      <p>Sie senden uns Ihre Anfrage. Wir prüfen alle Angaben und melden uns zeitnah mit der Auftragsbestätigung bei Ihnen.</p>
     </div>
     <div class="schritt einblenden">
       <h3>Wir packen an</h3>
@@ -605,6 +608,5 @@
 <script src="firebase-config.js"></script>
 <script src="rabatt-anzeige.js"></script>
 
-<script type="module" src="js/transporter-3d.js"></script>
 </body>
 </html>
