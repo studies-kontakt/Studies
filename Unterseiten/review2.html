@@ -1,6 +1,7 @@
 ﻿<!DOCTYPE html>
 <html lang="de">
 <head>
+<meta name="robots" content="noindex, follow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Überprüfen Sie Ihre Angaben</title>
@@ -30,7 +31,7 @@ a {text-decoration:none;color:inherit;}
 }
 
 h2 {
-  text-align:center;color:#0077cc;margin-bottom:20px;
+  text-align:center;color:#0d5c69;margin-bottom:20px;
 }
 
 .section {
@@ -55,7 +56,7 @@ h2 {
   background:white;
   border-radius:6px;
   font-size:14px;
-  border-left:3px solid #0077cc;
+  border-left:3px solid #0d5c69;
 }
 
 .moebel-item:last-child {
@@ -66,12 +67,12 @@ button {
   padding:14px 20px;font-size:18px;font-weight:600;
   border:none;border-radius:12px;cursor:pointer;
   margin:10px 5px;
-  background:linear-gradient(90deg,#0077cc,#00aaff);
+  background:linear-gradient(90deg,#0d5c69,#139aa8);
   color:white;transition:0.3s;
 }
 
 button:hover {
-  background:linear-gradient(90deg,#005fa3,#0099dd);
+  background:linear-gradient(90deg,#094650,#118896);
 }
 
 button:active {transform:scale(0.97);}
@@ -82,13 +83,13 @@ button:active {transform:scale(0.97);}
 .loading {
   text-align:center;
   padding:40px;
-  color:#0077cc;
+  color:#0d5c69;
   font-size:18px;
 }
 
 .loading-spinner {
   border: 4px solid #f3f3f3;
-  border-top: 4px solid #0077cc;
+  border-top: 4px solid #0d5c69;
   border-radius: 50%;
   width: 40px;
   height: 40px;
@@ -149,7 +150,7 @@ button:active {transform:scale(0.97);}
     <div class="footer-section">
       <h3>Kontakt</h3>
       <p><a href="mailto:studies.kontakt@gmail.com">studies.kontakt@gmail.com</a></p>
-      <p><a href="tel:+491782550568">+49 178 2550 568</a></p>
+      <p><a href="https://wa.me/491782550568" target="_blank" rel="noopener">💬 WhatsApp: +49 178 2550 568</a></p>
     </div>
     <div class="footer-section">
       <a href="Datenschutz.html">Datenschutz</a>
@@ -354,6 +355,7 @@ document.getElementById("confirm").onclick = () => location.href = "Kontakt2.htm
 render();
 </script>
 
+<script src="../sprache.js"></script>
 </body>
 </html>
 

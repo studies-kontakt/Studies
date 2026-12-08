@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Umzugshilfe & Umzüge in Trier | Studies Umzüge</title>
-<meta name="description" content="Planen Sie Ihren Umzug in Trier mit Studies Umzüge. Wir bieten Full-Service Umzüge, professionelle Helfer und faire Preise. Jetzt Angebot anfordern!">
+<title>Umzugshilfe & Umzüge in Trier | Studies</title>
+<meta name="description" content="Planen Sie Ihren Umzug in Trier mit Studies. Wir bieten Full-Service Umzüge, professionelle Helfer und faire Preise. Jetzt Angebot anfordern!">
 <link rel="icon" href="../Img/Logo.png" type="image/png">
 <link rel="canonical" href="https://studies-service.de/Unterseiten/Umzug.html">
 <link rel="stylesheet" href="../styles/Kopzeile.css">
@@ -31,7 +31,7 @@ a {text-decoration:none;color:inherit;}
   filter:drop-shadow(0 5px 10px rgba(0,0,0,0.15));
 }
 .umzug-title {
-  font-size:40px;font-weight:700;color:#0077cc;margin:0;
+  font-size:40px;font-weight:700;color:#0d5c69;margin:0;
 }
 
 /* CONTENT */
@@ -58,8 +58,8 @@ select {
 }
 
 input:focus, select:focus {
-  border-color:#0077cc;
-  box-shadow:0 0 8px rgba(0,119,204,0.2);
+  border-color:#0d5c69;
+  box-shadow:0 0 8px rgba(13,92,105,0.2);
   outline:none;
 }
 
@@ -95,24 +95,24 @@ input:focus, select:focus {
 .zahlung-gruppe label:hover,
 .transporter-gruppe label:hover,
 .benoetigt-gruppe label:hover {
-  background:#e0f0ff;border-color:#0077cc;
+  background:#e0f0ff;border-color:#0d5c69;
 }
 
 input[type=radio] {display:none;}
 
 input[type=radio]:checked + label {
-  background:#0077cc;color:white;border-color:#005fa3;
+  background:#0d5c69;color:white;border-color:#094650;
 }
 
 /* MÖBEL LIST */
 .moebel-section {
   margin-top:25px;padding:20px;
   background:#f7f9fc;border-radius:12px;
-  border:2px dashed #0077cc;
+  border:2px dashed #0d5c69;
 }
 
 .moebel-section h4 {
-  color:#0077cc;margin-bottom:15px;font-size:18px;
+  color:#0d5c69;margin-bottom:15px;font-size:18px;
 }
 
 .moebel-section-header {
@@ -215,37 +215,38 @@ input[type=radio]:checked + label {
   height: 60px;
   object-fit: cover;
   border-radius: 8px;
-  border: 2px solid #0077cc;
+  border: 2px solid #0d5c69;
 }
 
 .add-moebel-btn {
   width:100%;padding:12px;
-  background:#e0f0ff;color:#0077cc;
-  border:2px dashed #0077cc;
+  background:#e0f0ff;color:#0d5c69;
+  border:2px dashed #0d5c69;
   border-radius:10px;font-size:16px;
   font-weight:600;cursor:pointer;
   transition:0.3s;
 }
 
 .add-moebel-btn:hover {
-  background:#0077cc;color:white;
+  background:#0d5c69;color:white;
 }
 
 /* BUTTON */
 button.submit-btn {
   width:100%;padding:15px;margin-top:20px;
   border:none;border-radius:12px;
-  background:linear-gradient(90deg,#0077cc,#00aaff);
+  background:linear-gradient(90deg,#0d5c69,#139aa8);
   color:white;font-size:18px;font-weight:600;
   cursor:pointer;transition:0.3s;
 }
 button.submit-btn:hover {
-  background:linear-gradient(90deg,#005fa3,#0099dd);
+  background:linear-gradient(90deg,#094650,#118896);
 }
 
 hr {margin:25px 0;border:none;border-top:1px solid #eee;}
 
 h3 {margin-bottom:12px;font-size:18px;color:#ffffff;}
+.form-container h3 {color:#0d5c69;font-size:22px;}
 </style>
 </head>
 
@@ -409,7 +410,7 @@ h3 {margin-bottom:12px;font-size:18px;color:#ffffff;}
       <input type="radio" id="transporter_nein" name="transporter" value="Nein"><label for="transporter_nein">Nein</label>
     </div>
 
-    <button class="submit-btn" id="absenden" type="button">Angebot anfordern</button>
+    <button class="submit-btn" id="absenden" type="button">Preis berechnen</button>
 
   </div>
 </div>
@@ -423,7 +424,7 @@ h3 {margin-bottom:12px;font-size:18px;color:#ffffff;}
     <div class="footer-section">
       <h3>Kontakt</h3>
       <p><a href="mailto:studies.kontakt@gmail.com">studies.kontakt@gmail.com</a></p>
-      <p><a href="tel:+491782550568">+49 178 2550 568</a></p>
+      <p><a href="https://wa.me/491782550568" target="_blank" rel="noopener">💬 WhatsApp: +49 178 2550 568</a></p>
     </div>
     <div class="footer-section">
       <a href="Datenschutz.html">Datenschutz</a>
@@ -673,8 +674,10 @@ document.getElementById('absenden').addEventListener('click', () => {
 
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script src="../firebase-config.js"></script>
 <script src="../rabatt-anzeige.js"></script>
 
+<script src="../sprache.js"></script>
 </body>
 </html>
 
