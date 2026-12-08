@@ -294,7 +294,7 @@
     // Danke
     ['Vielen Dank!', 'Merci beaucoup !', 'Thank you very much!'],
     ['Danke für Ihre Anfrage!', 'Merci pour votre demande !', 'Thank you for your request!'],
-    ['Wir haben Ihre Anfrage erhalten', 'Nous avons bien reçu votre demande', 'We have received your request'],
+    ['Wir haben Ihre Anfrage erhalten,', 'Nous avons bien reçu votre demande,', 'We have received your request,'],
     ['prüfen alle Angaben und melden uns schnellstmöglich bei Ihnen. Wir bitten Sie noch um ein wenig Geduld.', 'nous vérifions toutes les informations et revenons vers vous au plus vite. Merci de votre patience.', 'we will check all details and get back to you as soon as possible. Thank you for your patience.'],
     ['Zurück zur Startseite', 'Retour à l’accueil', 'Back to home page'],
 
