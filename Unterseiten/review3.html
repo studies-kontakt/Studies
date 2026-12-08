@@ -199,6 +199,7 @@ button {
 
 <script src="../schwer.js?v=20261208e"></script>
 <script>
+function datumEU(d) { return /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? d.split('-').reverse().join('.') : d; }
 const menuButton = document.getElementById('menuButton');
 const navLinks = document.getElementById('navLinks');
 menuButton.addEventListener('click', () => {
@@ -372,7 +373,7 @@ async function displayData() {
       ${nachAdresse}
     </div>
     <div class="label-group">
-      <strong>📅 Datum:</strong> ${calculatedData.datum || '-'}
+      <strong>📅 Datum:</strong> ${datumEU(calculatedData.datum) || '-'}
     </div>
     <div class="label-group">
       <strong>📆 Tag-Typ:</strong> ${calculatedData.tag_typ || '-'}

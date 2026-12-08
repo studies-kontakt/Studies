@@ -171,6 +171,7 @@ button:disabled {
 </footer>
 
 <script>
+function datumEU(d) { return /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? d.split('-').reverse().join('.') : d; }
 const menuButton = document.getElementById('menuButton');
 const navLinks = document.getElementById('navLinks');
 menuButton.addEventListener('click', () => {
@@ -193,7 +194,7 @@ document.getElementById('transportDetails').innerHTML = `
     ${nachAdresse}
   </div>
   <div class="label-group">
-    <strong>Datum:</strong> ${data.datum || '-'}
+    <strong>Datum:</strong> ${datumEU(data.datum) || '-'}
   </div>
   <div class="label-group">
     <strong>Tag-Typ:</strong> ${data.tag_typ || '-'}
@@ -288,7 +289,7 @@ function sendMail() {
 <b>VON:</b> ${escapeHTML(vonAdresse)}
 <b>NACH:</b> ${escapeHTML(nachAdresse)}
 
-<b>Datum:</b> ${escapeHTML(data.datum || "-")}
+<b>Datum:</b> ${escapeHTML(datumEU(data.datum) || "-")}
 <b>Tag-Typ:</b> ${escapeHTML(data.tag_typ || "-")}
 <b>Zeit:</b> ${escapeHTML(`${data.zeit_von || '-'} – ${data.zeit_bis || '-'}`)}
 <b>Fahrten:</b> ${escapeHTML(String(data.anzahl_fahrten || "1"))}

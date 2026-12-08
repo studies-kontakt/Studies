@@ -154,6 +154,7 @@ button:active {transform:scale(0.97);}
 
 <script src="../schwer.js?v=20261208e"></script>
 <script>
+function datumEU(d) { return /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? d.split('-').reverse().join('.') : d; }
 const menuButton = document.getElementById('menuButton');
 const navLinks = document.getElementById('navLinks');
 menuButton.addEventListener('click', () => {
@@ -332,7 +333,7 @@ function displayData(data) {
     <h3>Von / Nach</h3>
     <div class="field"><span>Von:</span> ${von || '-'}</div>
     <div class="field"><span>Nach:</span> ${nach || '-'}</div>
-    <div class="field"><span>Datum:</span> ${data.datum||'-'}</div>
+    <div class="field"><span>Datum:</span> ${datumEU(data.datum)||'-'}</div>
   </div>
   <div class="section">
     <h3>Auszug</h3>
