@@ -151,7 +151,7 @@ button:active {transform:scale(0.97);}
   </div>
 </footer>
 
-<script src="../schwer.js?v=20261208d"></script>
+<script src="../schwer.js?v=20261208e"></script>
 <script>
 const menuButton = document.getElementById('menuButton');
 const navLinks = document.getElementById('navLinks');
@@ -229,10 +229,13 @@ async function getDistance(vonAdresse, nachAdresse) {
 
 async function calculatePrice(data) {
   // Größe der Wohnung (Auszug), sonst Einzug
-  const qm = Number(data.groesse_auszug) || Number(data.groesse_einzug) || 0;
+  const volumen = Number(data.volumen) || 0;
+  // Mit Volumen: Wohnfläche daraus ableiten (15 m³ ≙ 20 m²), sonst angegebene Größe
+  const qm = volumen > 0
+    ? volumen / M3_PRO_LADUNG * QM_PRO_LADUNG
+    : (Number(data.groesse_auszug) || Number(data.groesse_einzug) || 0);
   const helfer = anzahlHelfer(qm);
   // Ladungen: nach Volumen (falls angegeben), sonst nach Wohnfläche
-  const volumen = Number(data.volumen) || 0;
   const ladungenGenau = volumen > 0 ? volumen / M3_PRO_LADUNG : qm / QM_PRO_LADUNG;
   const ladungen = Math.max(1, Math.ceil(ladungenGenau));
 
@@ -387,7 +390,7 @@ function displayData(data) {
 })();
 </script>
 
-<script src="../sprache.js?v=20261208d"></script>
+<script src="../sprache.js?v=20261208e"></script>
 </body>
 </html>
 
