@@ -181,7 +181,6 @@ const KM_PREIS_AUTO2 = 0.5;    // € pro km für das 2. Auto (Helfer 4 bis 8)
 const QM_PRO_LADUNG = 20;      // m² pro Ladung
 const M3_PRO_LADUNG = 15;      // m³ pro Ladung (14–16 m³)
 const MIN_STUNDEN = 3;         // Mindestauftrag: 3 Stunden
-const MOEBEL_PREIS_STUECK = 20; // € pro Möbelstück (Auf-/Abbau im Umzug)
 
 function anzahlHelfer(qm) {
   if (qm >= 80) return 4;
@@ -283,10 +282,10 @@ async function calculatePrice(data) {
     data.moebel.forEach(m => {
       const menge = parseInt(m.menge) || 0;
       totalMoebel += menge;
-      totalMinuten += (m.typ === 'Beides' ? 80 : 40) * menge;
+      totalMinuten += (m.typ === 'Beides' ? 120 : 60) * menge; // 60 Min. Abbau, 60 Min. Aufbau
     });
     const moebelStunden = Math.ceil((totalMinuten / 60) * 2) / 2;
-    moebelKosten = totalMoebel * MOEBEL_PREIS_STUECK + moebelStunden * STUNDENLOHN;
+    moebelKosten = moebelStunden * STUNDENLOHN; // nur Arbeitszeit, kein Stückpreis
     data.moebelStunden = moebelStunden;
   }
 

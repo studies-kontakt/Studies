@@ -227,12 +227,7 @@ async function calculatePrice(data) {
       const menge = parseInt(item.menge) || 0;
       anzahlMoebel += menge;
       
-      // Bei "Beides" (Auf- UND Abbau): Doppelter Preis pro Möbel
-      if (data.aufbauAbb === "Beides") {
-        price += 20 * 2 * menge; // 40€ pro Möbel (Auf- + Abbau)
-      } else {
-        price += 20 * menge; // 20€ pro Möbel
-      }
+      // Kein Preis pro Möbelstück – nur Arbeitszeit
     });
   }
 
