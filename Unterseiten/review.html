@@ -96,6 +96,7 @@ button:active {transform:scale(0.97);}
   100% { transform: rotate(360deg); }
 }
 </style>
+<style>body{padding-top:80px}@media(max-width:768px){body{padding-top:20px}}</style>
 </head>
 <body>
 
@@ -318,9 +319,6 @@ function displayData(data) {
       moebelHTML += `<div class="moebel-item">• ${m.art} (${m.typ}) - Anzahl: ${m.menge}${photoImg}</div>`;
     });
     moebelHTML += '</div>';
-    if (data.moebelStunden) {
-      moebelHTML += `<p style="margin-top:10px;color:#666;font-size:14px;">⏱️ Geschätzte Arbeitszeit: ${data.moebelStunden} Stunden</p>`;
-    }
   } else {
     moebelHTML = '<p style="color:#999;">Keine Möbel angegeben</p>';
   }
@@ -335,11 +333,6 @@ function displayData(data) {
     <div class="field"><span>Von:</span> ${von || '-'}</div>
     <div class="field"><span>Nach:</span> ${nach || '-'}</div>
     <div class="field"><span>Datum:</span> ${data.datum||'-'}</div>
-    <div class="field"><span>Entfernung Auszug↔Einzug:</span> ${data.distanceKm} km</div>
-    <div class="field"><span>🚚 Anzahl Ladungen:</span> ${data.trips}x</div>
-    <div class="field"><span>📍 Gesamt-KM:</span> ${data.gesamtKM} km</div>
-    <div class="field"><span>👷 Helfer:</span> ${data.helfer}</div>
-    <div class="field"><span>⏱️ Geschätzte Dauer:</span> ${data.arbeitsStunden} Std.</div>
   </div>
   <div class="section">
     <h3>Auszug</h3>

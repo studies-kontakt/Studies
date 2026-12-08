@@ -132,6 +132,7 @@ button {
   text-align:center;margin-top:20px;
 }
 </style>
+<style>body{padding-top:80px}@media(max-width:768px){body{padding-top:20px}}</style>
 </head>
 <body>
 
@@ -387,12 +388,6 @@ async function displayData() {
     </div>
     <div class="label-group">
       <strong>🏋️ Schwere Gegenstände:</strong><br>${SchwereGegenstaende.uebersicht(calculatedData.schwer)}
-    </div>
-    <div class="label-group">
-      <strong>👷 Helfer:</strong> ${calculatedData.helfer}
-    </div>
-    <div class="label-group">
-      <strong>📍 Gesamt-KM:</strong> ${calculatedData.gesamtKm} km
     </div>
 
     <div class="price-section">

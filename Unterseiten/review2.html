@@ -102,6 +102,7 @@ button:active {transform:scale(0.97);}
   100% { transform: rotate(360deg); }
 }
 </style>
+<style>body{padding-top:80px}@media(max-width:768px){body{padding-top:20px}}</style>
 </head>
 <body>
 
@@ -347,7 +348,6 @@ async function render() {
       <h3>Möbel</h3>
       ${moebelHTML}
       <div class="field" style="margin-top:15px;"><span>Gesamt-Anzahl:</span> ${data.anzahlMoebel} Möbelstück${data.anzahlMoebel !== 1 ? 'e' : ''}</div>
-      <div class="field"><span>Arbeitsstunden:</span> ${data.abgerechneteStunden} Std.</div>
     </div>
 
     <div class="section" style="text-align:center;font-size:20px;font-weight:600;">
