@@ -213,6 +213,7 @@
     ['Keine', 'Aucun', 'None'],
     ['Gegenstand (z.B. Klavier, Tresor)', 'Objet (ex. piano, coffre-fort)', 'Item (e.g. piano, safe)'],
     ['Gewicht in kg', 'Poids en kg', 'Weight in kg'],
+    ['Straße und Hausnummer', 'Rue et numéro', 'Street and house number'],
     ['m³ (optional)', 'm³ (facultatif)', 'm³ (optional)'],
     ['Mindestbuchung: 3 Stunden', 'Réservation minimum : 3 heures', 'Minimum booking: 3 hours'],
     ['Zimmer:', 'Pièces :', 'Rooms:'],
