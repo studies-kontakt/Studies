@@ -476,6 +476,28 @@
       beobachter.observe(document.body, { childList: true, subtree: true, characterData: true });
     }
   }
+  // Kopfzeile: beim Runterscrollen einklappen, beim Hochscrollen wieder zeigen
+  function kopfzeile() {
+    const k = document.querySelector('.Kopfzeile');
+    if (!k) return;
+    let letzte = window.scrollY, tick = false;
+    window.addEventListener('scroll', () => {
+      if (tick) return;
+      tick = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY, d = y - letzte;
+        const menu = document.querySelector('.nav-links.active');
+        if (y < 80) k.classList.remove('eingeklappt');
+        else if (d > 6 && !menu) k.classList.add('eingeklappt');
+        else if (d < -6) k.classList.remove('eingeklappt');
+        if (Math.abs(d) > 6) letzte = y;
+        tick = false;
+      });
+    }, { passive: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kopfzeile);
+  else kopfzeile();
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
