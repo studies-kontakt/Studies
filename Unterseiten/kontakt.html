@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<meta name="robots" content="noindex, follow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kontakt</title>
@@ -394,7 +395,7 @@ ${escapeHTML((data.moebel && data.moebel.length > 0)
   .then(r => r.json())
   .then(res => {
     if (res && res.ok) {
-      alert("Ihre Anfrage wurde erfolgreich versendet. wir werden alle Angaben prüfen und Ihr Anfrage schnellstmöglich per E-Mail bestätigen");
+      alert("Ihre Anfrage wurde erfolgreich versendet. Wir werden alle Angaben prüfen und Ihre Anfrage schnellstmöglich per E-Mail bestätigen");
       sessionStorage.clear();
       window.location.href="Tanke.html";
     } else {
