@@ -43,7 +43,7 @@
       '.schwer-item{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}' +
       '.schwer-item .schwer-art{flex:2;min-width:150px;margin:0}' +
       '.schwer-item .schwer-kg{flex:1;min-width:110px;margin:0}' +
-      '.schwer-remove{background:none;border:1px solid #ccc;border-radius:6px;cursor:pointer;padding:0 10px}' +
+      '.schwer-remove{width:auto;flex:0 0 auto;margin:0;background:none;border:1px solid #ccc;border-radius:6px;cursor:pointer;padding:0 10px}' +
       '.schwer-add{background:none;border:1px dashed #0d5c69;color:#0d5c69;border-radius:6px;padding:8px 12px;cursor:pointer;margin-top:4px}' +
       '.schwer-hinweis{font-size:14px;color:#666;margin:4px 0 10px}' +
       '</style>' +

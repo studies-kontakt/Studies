@@ -210,10 +210,6 @@ document.getElementById('transportDetails').innerHTML = `
   <div class="label-group">
     <strong>Gebuchte Arbeitsstunden:</strong> ${data.arbeitsstunden || 1} Std.
   </div>
-  <div class="label-group">
-    <strong>Schwere Gegenstände (über 100 kg):</strong><br>
-    ${(data.schwer && data.schwer.length) ? data.schwer.map(g => `• ${escapeHTML(g.art)} – ${escapeHTML(String(g.kg))} kg`).join('<br>') : 'Keine'}
-  </div>
   <div class="price-highlight">
     💰 Gesamtpreis: ${data.totalPrice || '-'} €
   </div>
@@ -299,7 +295,6 @@ function sendMail() {
 <b>Arbeitsstunden:</b> ${escapeHTML(String(data.arbeitsstunden || "1"))}
 <b>Gesamt-KM:</b> ${escapeHTML(String(data.gesamtKm || "-"))}
 <b>Helfer:</b> ${escapeHTML(String(data.helfer || "-"))}
-<b>Schwere Gegenstände:</b> ${escapeHTML((data.schwer && data.schwer.length) ? data.schwer.map(g => `${g.art} (${g.kg} kg)`).join(", ") : "Keine")}
 <b>Preis:</b> ${escapeHTML(String(data.totalPrice || "-"))} €`;
 
   fetch("https://studiesmoebel.studies-kontakt.workers.dev", {
