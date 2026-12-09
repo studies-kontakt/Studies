@@ -190,6 +190,33 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://studies-service.de/seniorenumzug-trier</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://studies-service.de/seniorenumzug-trier"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://studies-service.de/fr/demenagement-seniors"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studies-service.de/en/senior-moving"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studies-service.de/seniorenumzug-trier"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://studies-service.de/fr/demenagement-seniors</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://studies-service.de/seniorenumzug-trier"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://studies-service.de/fr/demenagement-seniors"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studies-service.de/en/senior-moving"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studies-service.de/seniorenumzug-trier"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://studies-service.de/en/senior-moving</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://studies-service.de/seniorenumzug-trier"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://studies-service.de/fr/demenagement-seniors"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studies-service.de/en/senior-moving"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studies-service.de/seniorenumzug-trier"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://studies-service.de/Unterseiten/Impressum</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.3</priority>

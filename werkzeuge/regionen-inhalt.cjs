@@ -161,4 +161,82 @@ module.exports = {
     },
     links: ['lux', 'umzug', 'start'],
   },
+  senior: {
+    bild: '/Img/seniorenumzug.svg',
+    bildAlt: { de: 'Illustration: Seniorenumzug – Sessel, Lampe und Kartons im neuen Zuhause', fr: 'Illustration : déménagement senior – fauteuil, lampe et cartons dans le nouveau logement', en: 'Illustration: senior move – armchair, lamp and boxes in the new home' },
+    badge: { de: '🤝 Trier · Luxemburg · Rheinland-Pfalz', fr: '🤝 Trèves · Luxembourg · Rhénanie-Palatinat', en: '🤝 Trier · Luxembourg · Rhineland-Palatinate' },
+    h1: {
+      de: '<span>Seniorenumzug</span> in Trier &amp; Luxemburg',
+      fr: '<span>Déménagement senior</span> au Luxembourg &amp; à Trèves',
+      en: '<span>Senior moving</span> in Trier &amp; Luxembourg',
+    },
+    lead: {
+      de: 'Umzug ins betreute Wohnen, ins Pflegeheim oder in eine kleinere Wohnung: Wir übernehmen alles mit Ruhe und Geduld – vom Möbelabbau bis zur Entrümpelung der alten Wohnung. Preis sofort online berechnen.',
+      fr: 'Déménagement en résidence seniors, en maison de retraite ou dans un logement plus petit : nous nous occupons de tout, avec calme et patience – du démontage des meubles au débarras de l’ancien logement. Calculez votre prix en ligne.',
+      en: 'Moving into assisted living, a care home or a smaller flat: we take care of everything calmly and patiently – from taking furniture apart to clearing the old home. Calculate your price online instantly.',
+    },
+    knopf1: { ziel: 'umzug', text: { de: 'Jetzt Preis berechnen', fr: 'Calculer mon prix', en: 'Calculate my price' } },
+    knopf2: { href: { de: wa('Hallo, ich plane einen Seniorenumzug.'), fr: wa('Bonjour, je prévois un déménagement senior.'), en: wa('Hello, I am planning a senior move.') }, text: { de: '💬 WhatsApp', fr: '💬 WhatsApp', en: '💬 WhatsApp' } },
+    text: {
+      titel: { de: 'Ein Umzug, der Rücksicht nimmt', fr: 'Un déménagement qui prend son temps', en: 'A move that takes its time' },
+      absaetze: {
+        de: [
+          'Ein Umzug im Alter ist oft mehr als ein Ortswechsel. Viele Möbel und Erinnerungen haben in der neuen, meist kleineren Wohnung keinen Platz. Wir besprechen vorher in Ruhe, was mitkommt – und kümmern uns um den Rest.',
+          'Kinder und Angehörige, die nicht vor Ort sein können, koordinieren alles bequem per WhatsApp. Auf Wunsch räumen wir die alte Wohnung danach komplett leer, damit sie besenrein übergeben werden kann.',
+        ],
+        fr: [
+          'Déménager à un âge avancé, c’est souvent plus qu’un changement d’adresse. Beaucoup de meubles et de souvenirs ne trouvent pas leur place dans le nouveau logement, souvent plus petit. Nous définissons ensemble, tranquillement, ce qui déménage – et nous nous occupons du reste.',
+          'Les enfants et proches qui ne peuvent pas être sur place coordonnent tout facilement via WhatsApp. Si vous le souhaitez, nous vidons ensuite entièrement l’ancien logement pour qu’il puisse être rendu propre.',
+        ],
+        en: [
+          'Moving later in life is often more than a change of address. Many pieces of furniture and keepsakes won’t fit into the new, usually smaller home. We calmly agree beforehand what comes along – and take care of the rest.',
+          'Children and relatives who can’t be there in person can coordinate everything easily via WhatsApp. If you like, we clear the old home completely afterwards so it can be handed back broom-clean.',
+        ],
+      },
+    },
+    karten: {
+      titel: { de: 'Das übernehmen wir für Sie', fr: 'Ce que nous faisons pour vous', en: 'What we do for you' },
+      liste: [
+        { icon: '🏡', t: { de: 'Betreutes Wohnen & Pflegeheim', fr: 'Résidence seniors & maison de retraite', en: 'Assisted living & care homes' }, p: { de: 'Umzug ins Seniorenheim, Pflegeheim oder betreute Wohnen – auch mit nur wenigen Möbeln.', fr: 'Déménagement en résidence seniors ou en maison de retraite – même avec peu de meubles.', en: 'Moves into a retirement or care home or assisted living – even with just a few pieces.' } },
+        { icon: '🔧', t: { de: 'Möbel Ab- & Aufbau', fr: 'Démontage & montage de meubles', en: 'Furniture disassembly & assembly' }, p: { de: 'Schränke, Betten und Regale werden abgebaut und im neuen Zuhause wieder aufgestellt.', fr: 'Armoires, lits et étagères démontés puis remontés dans le nouveau logement.', en: 'Wardrobes, beds and shelves taken apart and set up again in the new home.' } },
+        { icon: '♻️', t: { de: 'Wohnungsauflösung', fr: 'Débarras de l’ancien logement', en: 'Clearing the old home' }, p: { de: 'Was nicht mitkommt, räumen wir aus und entsorgen es fachgerecht.', fr: 'Ce qui ne déménage pas, nous le débarrassons et l’éliminons dans les règles.', en: 'What isn’t coming along, we clear out and dispose of properly.' } },
+        { icon: '📱', t: { de: 'Für Angehörige', fr: 'Pour les proches', en: 'For relatives' }, p: { de: 'Ein fester Ansprechpartner – Absprachen und Fotos einfach per WhatsApp.', fr: 'Un interlocuteur unique – échanges et photos simplement via WhatsApp.', en: 'One contact person – arrangements and photos simply via WhatsApp.' } },
+      ],
+    },
+    orte: {
+      titel: { de: 'Unser Einsatzgebiet', fr: 'Notre zone d’intervention', en: 'Where we work' },
+      unter: { de: 'Trier und Umgebung, ganz Rheinland-Pfalz und ganz Luxemburg – auf Wunsch auch EU-weit.', fr: 'Trèves et ses environs, toute la Rhénanie-Palatinat et tout le Luxembourg – et sur demande dans toute l’UE.', en: 'Trier and the surrounding area, all of Rhineland-Palatinate and all of Luxembourg – EU-wide on request.' },
+      liste: {
+        de: ['Trier & Umgebung', 'Rheinland-Pfalz', 'Ganz Luxemburg', 'EU-weit'],
+        fr: ['Trèves & environs', 'Rhénanie-Palatinat', 'Tout le Luxembourg', 'Toute l’UE'],
+        en: ['Trier & surrounding area', 'Rhineland-Palatinate', 'All of Luxembourg', 'EU-wide'],
+      },
+    },
+    schritte: {
+      titel: { de: 'So einfach geht’s', fr: 'Comment ça marche', en: 'How it works' },
+      liste: [
+        { t: { de: 'Preis berechnen oder schreiben', fr: 'Calculez ou écrivez-nous', en: 'Calculate or message us' }, p: { de: 'Preis online berechnen – oder uns per WhatsApp kurz erzählen, was geplant ist.', fr: 'Calculez votre prix en ligne – ou expliquez-nous brièvement votre projet sur WhatsApp.', en: 'Calculate your price online – or tell us briefly on WhatsApp what you have in mind.' } },
+        { t: { de: 'In Ruhe absprechen', fr: 'On en parle tranquillement', en: 'Plan it calmly' }, p: { de: 'Wir klären, was mitkommt, was entsorgt wird und welcher Termin passt.', fr: 'Nous définissons ce qui déménage, ce qui est débarrassé et la date qui convient.', en: 'We agree what comes along, what gets cleared and which date suits you.' } },
+        { t: { de: 'Wir packen an', fr: 'On s’occupe de tout', en: 'We get it done' }, p: { de: 'Am vereinbarten Tag erledigen wir alles – zuverlässig und ohne Hektik.', fr: 'Le jour convenu, nous faisons tout – de manière fiable et sans précipitation.', en: 'On the agreed day we do it all – reliably and without rush.' } },
+      ],
+    },
+    faq: {
+      titel: { de: 'Häufige Fragen zum Seniorenumzug', fr: 'Questions fréquentes sur le déménagement senior', en: 'Senior moving FAQ' },
+      liste: [
+        { f: { de: 'Was kostet ein Seniorenumzug in Trier?', fr: 'Combien coûte un déménagement senior ?', en: 'How much does a senior move cost?' },
+          a: { de: 'Das hängt von der Wohnungsgröße, der Strecke, den Etagen und dem Möbelaufbau ab. Mit unserem Online-Rechner sehen Sie Ihren Preis sofort. Kommt eine Entrümpelung dazu, nennen wir Ihnen den Preis dafür nach ein paar Fotos per WhatsApp.', fr: 'Cela dépend de la surface, de la distance, des étages et du montage des meubles. Notre calculateur en ligne vous donne votre prix immédiatement. Pour un débarras en plus, nous vous indiquons le prix après quelques photos sur WhatsApp.', en: 'It depends on the size of the home, the distance, the floors and furniture assembly. Our online calculator shows your price instantly. If a clearance is needed too, we give you that price after a few photos on WhatsApp.' } },
+        { f: { de: 'Helft ihr auch beim Umzug ins Pflegeheim?', fr: 'Aidez-vous aussi pour un déménagement en maison de retraite ?', en: 'Do you help with moves into a care home?' },
+          a: { de: 'Ja. Auch wenn nur ein Bett, ein Schrank und ein paar Kartons mitkommen – wir bringen alles hin und stellen es auf.', fr: 'Oui. Même s’il n’y a qu’un lit, une armoire et quelques cartons – nous apportons tout et l’installons.', en: 'Yes. Even if it’s just a bed, a wardrobe and a few boxes – we bring everything and set it up.' } },
+        { f: { de: 'Könnt ihr die alte Wohnung auch auflösen?', fr: 'Pouvez-vous aussi vider l’ancien logement ?', en: 'Can you also clear the old home?' },
+          a: { de: 'Ja. Was nicht mitkommt, räumen wir aus und entsorgen es fachgerecht – Umzug und Wohnungsauflösung aus einer Hand.', fr: 'Oui. Ce qui ne déménage pas, nous le débarrassons et l’éliminons dans les règles – déménagement et débarras par un seul interlocuteur.', en: 'Yes. What isn’t coming along, we clear out and dispose of properly – move and clearance from one provider.' } },
+        { f: { de: 'Können Angehörige den Umzug aus der Ferne organisieren?', fr: 'Les proches peuvent-ils organiser le déménagement à distance ?', en: 'Can relatives organise the move remotely?' },
+          a: { de: 'Ja. Die meisten Absprachen laufen einfach per WhatsApp – mit Fotos, Terminen und allen Details.', fr: 'Oui. La plupart des échanges se font simplement via WhatsApp – photos, dates et tous les détails.', en: 'Yes. Most arrangements are made simply via WhatsApp – with photos, dates and all the details.' } },
+      ],
+    },
+    cta: {
+      titel: { de: 'Seniorenumzug geplant?', fr: 'Un déménagement senior en vue ?', en: 'Planning a senior move?' },
+      text: { de: 'Berechnen Sie den Preis online oder schreiben Sie uns auf WhatsApp – wir nehmen uns Zeit.', fr: 'Calculez le prix en ligne ou écrivez-nous sur WhatsApp – nous prenons le temps.', en: 'Calculate the price online or message us on WhatsApp – we take our time.' },
+    },
+    links: ['entr', 'umzug', 'start'],
+  },
 };

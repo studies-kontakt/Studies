@@ -113,6 +113,20 @@ const SEITEN = [
     },
     linkText: { de: 'Entrümpelung Trier & Luxemburg', fr: 'Débarras Luxembourg & Trèves', en: 'House clearance Trier & Luxembourg' },
   },
+  {
+    id: 'senior', region: true, datei: { de: 'seniorenumzug-trier.html', fr: 'fr/demenagement-seniors.html', en: 'en/senior-moving.html' }, prio: '0.8',
+    titel: {
+      de: 'Seniorenumzug Trier & Luxemburg – Umzug ins Pflegeheim | Studies',
+      fr: 'Déménagement senior Luxembourg & Trèves – maison de retraite | Studies',
+      en: 'Senior Moving Trier & Luxembourg – Care Home Moves | Studies',
+    },
+    beschreibung: {
+      de: 'Seniorenumzug in Trier, Rheinland-Pfalz und Luxemburg: Umzug ins betreute Wohnen oder Pflegeheim, Möbel Ab- und Aufbau und Wohnungsauflösung aus einer Hand. Preis sofort online berechnen.',
+      fr: 'Déménagement senior au Luxembourg et à Trèves : résidence seniors ou maison de retraite, démontage et montage des meubles et débarras de l’ancien logement. Prix en ligne immédiat ou demande sur WhatsApp.',
+      en: 'Senior moving in Trier, Rhineland-Palatinate and Luxembourg: moves into assisted living or care homes, furniture assembly and clearing the old home. Get your price online or ask on WhatsApp.',
+    },
+    linkText: { de: 'Seniorenumzug Trier & Luxemburg', fr: 'Déménagement senior Luxembourg & Trèves', en: 'Senior moving Trier & Luxembourg' },
+  },
 ];
 const NACH_ID = Object.fromEntries(SEITEN.map(s => [s.id, s]));
 
@@ -313,6 +327,7 @@ const NAV = [
   ['transport', { de: 'Transport', fr: 'Transport', en: 'Transport' }],
   ['lux', { de: 'Umzug Luxemburg', fr: 'Déménagement Luxembourg', en: 'Removals Luxembourg' }],
   ['entr', { de: 'Entrümpelung', fr: 'Débarras', en: 'House clearance' }],
+  ['senior', { de: 'Seniorenumzug', fr: 'Déménagement senior', en: 'Senior moving' }],
   ['ueber', { de: 'Über uns', fr: 'À propos', en: 'About us' }],
 ];
 const LINKNAMEN = {
@@ -456,6 +471,7 @@ ${c.faq.liste.map(q => `  <details><summary>${q.f[l]}</summary><p>${q.a[l]}</p><
     <div class="footer-section footer-regionen">
       <a href="${link(NACH_ID.lux.datei[l])}">${NACH_ID.lux.linkText[l]}</a>
       <a href="${link(NACH_ID.entr.datei[l])}">${NACH_ID.entr.linkText[l]}</a>
+      <a href="${link(NACH_ID.senior.datei[l])}">${NACH_ID.senior.linkText[l]}</a>
       <a href="/Unterseiten/Datenschutz.html">${FUSS.datenschutz[l]}</a>
     </div>
   </div>
@@ -467,7 +483,7 @@ ${c.faq.liste.map(q => `  <details><summary>${q.f[l]}</summary><p>${q.a[l]}</p><
     document.getElementById('menuButton').classList.toggle('open');
   });
 </script>
-<script src="/sprache.js?v=20261209a"></script>
+<script src="/sprache.js?v=20261209b"></script>
 </body>
 </html>
 `;

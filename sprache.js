@@ -17,6 +17,7 @@
     ['Logo Mitte', 'Logo', 'Logo'],
     ['Umzug Luxemburg', 'Déménagement Luxembourg', 'Removals Luxembourg'],
     ['Entrümpelung', 'Débarras', 'House clearance'],
+    ['Seniorenumzug', 'Déménagement senior', 'Senior moving'],
     ['Entrümpelung Trier', 'Débarras Trèves & Luxembourg', 'House clearance Trier & Luxembourg'],
     ['Mehr zur Entrümpelung →', 'En savoir plus sur le débarras →', 'More about house clearance →'],
     ['Umzüge in Trier, Luxemburg & Umgebung', 'Déménagements à Trèves, au Luxembourg & environs', 'Removals in Trier, Luxembourg & the surrounding area'],
