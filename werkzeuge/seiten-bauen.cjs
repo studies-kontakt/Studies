@@ -23,12 +23,12 @@ const SEITEN = [
   {
     id: 'start', datei: { de: 'index.html', fr: 'fr/index.html', en: 'en/index.html' }, prio: '1.0', firma: true,
     titel: {
-      de: 'Umzug Trier & Luxemburg, Entrümpelung, Transport | Studies',
+      de: 'Umzugsunternehmen Trier & Luxemburg – Preis online | Studies',
       fr: 'Déménagement Luxembourg & Trèves, débarras | Studies',
       en: 'Removals Luxembourg & Trier, House Clearance | Studies',
     },
     beschreibung: {
-      de: 'Umzugsfirma aus Trier: Umzüge, Entrümpelung, Möbelmontage und Transporte in Trier, ganz Rheinland-Pfalz, Luxemburg und EU-weit. Preis sofort online berechnen.',
+      de: 'Umzugsfirma aus Trier: Umzüge, Entrümpelung, Möbelmontage und Transporte in Trier, Rheinland-Pfalz und Luxemburg. Umzugskosten sofort online berechnen – faire Preise.',
       fr: 'Déménageur basé à Trèves : déménagements, débarras, montage de meubles et transports au Luxembourg, à Trèves et dans toute l’UE. Calculez votre prix en ligne.',
       en: 'Moving company based in Trier: removals, house clearance, furniture assembly and van transport in Luxembourg, Trier and across the EU. Get your price online.',
     },
@@ -36,12 +36,12 @@ const SEITEN = [
   {
     id: 'umzug', datei: { de: 'Unterseiten/Umzug.html', fr: 'fr/demenagement.html', en: 'en/moving.html' }, prio: '0.9',
     titel: {
-      de: 'Umzug Trier & Luxemburg – Preis online berechnen | Studies',
+      de: 'Umzug Trier – Umzugskosten sofort online berechnen | Studies',
       fr: 'Déménagement Luxembourg & Trèves – prix en ligne | Studies',
       en: 'Moving Company Luxembourg & Trier – Online Price | Studies',
     },
     beschreibung: {
-      de: 'Umzug in Trier, Rheinland-Pfalz oder nach Luxemburg? Adressen eingeben und Umzugspreis sofort online berechnen – inklusive Möbel Ab- und Aufbau. Privat & Gewerbe.',
+      de: 'Umzugsunternehmen in Trier: Umzugshelfer, Transporter und Möbel Ab- und Aufbau. Adressen eingeben und Umzugskosten sofort online berechnen – privat, Gewerbe & Praxis.',
       fr: 'Déménagement au Luxembourg, à Trèves ou en Rhénanie-Palatinat ? Saisissez vos adresses et calculez le prix immédiatement – démontage et montage des meubles inclus.',
       en: 'Moving in Luxembourg, Trier or Rhineland-Palatinate? Enter your addresses and get your removal price instantly – furniture disassembly and assembly included.',
     },
@@ -62,7 +62,7 @@ const SEITEN = [
   {
     id: 'transport', datei: { de: 'Unterseiten/Transport.html', fr: 'fr/transport.html', en: 'en/transport.html' }, prio: '0.8',
     titel: {
-      de: 'Transporter mit Fahrer Trier & Luxemburg | Studies',
+      de: 'Transportunternehmen Trier – Transporter mit Fahrer | Studies',
       fr: 'Camionnette avec chauffeur Luxembourg & Trèves | Studies',
       en: 'Man with a Van Luxembourg & Trier | Studies',
     },
