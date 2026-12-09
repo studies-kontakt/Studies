@@ -1,42 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1014 510" role="img" aria-label="Entrümpelung: Möbel, Kartons und Container">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 440" role="img" aria-label="Entrümpelung: Möbel, Kartons und Container">
   <defs>
-    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f3f4"/><stop offset="1" stop-color="#cfe6e8"/></linearGradient>
-    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc53d"/><stop offset="1" stop-color="#f0a800"/></linearGradient>
+    <linearGradient id="skipGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc947"/>
+      <stop offset="1" stop-color="#eca200"/>
+    </linearGradient>
   </defs>
-  <rect width="1014" height="510" rx="28" fill="url(#h)"/>
-  <circle cx="830" cy="110" r="58" fill="#fff" opacity=".7"/>
-  <rect x="0" y="420" width="1014" height="90" fill="#b9d8db"/>
-  <!-- Container -->
-  <path d="M520 250 L940 250 L905 430 L555 430 Z" fill="url(#c)" stroke="#073b44" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M545 300 H915 M560 360 H900" stroke="#d99400" stroke-width="5"/>
-  <circle cx="600" cy="440" r="18" fill="#073b44"/><circle cx="860" cy="440" r="18" fill="#073b44"/>
-  <!-- Recycling -->
-  <g transform="translate(730 345)" fill="none" stroke="#0d5c69" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+
+  <!-- Sachen im Container -->
+  <g stroke="#173b37" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="262" y="96" width="84" height="68" rx="8" fill="#d09359" transform="rotate(-9 304 130)"/>
+    <path d="M270 112 L338 101" stroke-width="7" transform="rotate(-9 304 130)"/>
+    <rect x="374" y="64" width="32" height="106" rx="8" fill="#84a39e" transform="rotate(14 390 117)"/>
+    <path d="M326 158 q34 -48 76 -8" fill="#5e7f7a"/>
+  </g>
+
+  <!-- Gelber Container -->
+  <g stroke="#173b37" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M216 154 L478 154 L452 332 L242 332 Z" fill="url(#skipGold)"/>
+    <path d="M232 204 H462 M242 262 H452" stroke="#cc8600" stroke-width="8"/>
+    <circle cx="282" cy="344" r="18" fill="#173b37" stroke="none"/>
+    <circle cx="412" cy="344" r="18" fill="#173b37" stroke="none"/>
+  </g>
+
+  <!-- Recycling-Symbol auf Container -->
+  <g transform="translate(347 244) scale(.78)" fill="none" stroke="#1f554c" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
     <path d="M-30 18 L-44 -6 L-30 -30"/><path d="M-44 -6 H-10"/>
     <path d="M12 -40 L40 -40 L52 -16"/><path d="M40 -40 L24 -10"/>
     <path d="M44 22 L30 46 L2 46"/><path d="M30 46 L14 16"/>
   </g>
-  <!-- Sachen im Container -->
-  <rect x="580" y="190" width="110" height="80" rx="6" fill="#c8915a" stroke="#073b44" stroke-width="5" transform="rotate(-8 635 230)"/>
-  <path d="M590 205 L680 192" stroke="#073b44" stroke-width="4" transform="rotate(-8 635 230)"/>
-  <rect x="770" y="150" width="34" height="120" rx="6" fill="#8aa7ab" stroke="#073b44" stroke-width="5" transform="rotate(14 787 210)"/>
-  <path d="M700 250 q40 -60 90 -10" fill="#6c8b8f" stroke="#073b44" stroke-width="5"/>
-  <!-- Sessel -->
-  <g transform="translate(90 250)" stroke="#073b44" stroke-width="6" stroke-linejoin="round">
-    <rect x="20" y="0" width="170" height="110" rx="26" fill="#0d5c69"/>
-    <rect x="0" y="70" width="60" height="90" rx="20" fill="#0f6d7c"/>
-    <rect x="150" y="70" width="60" height="90" rx="20" fill="#0f6d7c"/>
-    <rect x="40" y="100" width="130" height="60" rx="12" fill="#128094"/>
-    <path d="M30 160 v30 M180 160 v30" stroke-linecap="round"/>
+
+  <!-- Sessel (links) -->
+  <g transform="translate(22 174)" stroke="#173b37" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="18" y="0" width="128" height="88" rx="22" fill="#215c53"/>
+    <rect x="0" y="54" width="46" height="74" rx="16" fill="#2a7166"/>
+    <rect x="118" y="54" width="46" height="74" rx="16" fill="#2a7166"/>
+    <rect x="30" y="78" width="104" height="50" rx="12" fill="#358579"/>
+    <path d="M24 128 v26 M140 128 v26"/>
   </g>
-  <!-- Kartons -->
-  <g stroke="#073b44" stroke-width="5" stroke-linejoin="round">
-    <rect x="330" y="320" width="130" height="100" rx="6" fill="#d9a066"/>
-    <path d="M330 345 H460 M395 320 V345" />
-    <rect x="350" y="235" width="100" height="85" rx="6" fill="#e2b07a"/>
-    <path d="M350 258 H450 M400 235 V258"/>
+
+  <!-- Kartons (Mitte-Unten) -->
+  <g stroke="#173b37" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="148" y="276" width="104" height="82" rx="8" fill="#d99f62"/>
+    <path d="M148 298 H252 M200 276 V298"/>
+    <rect x="164" y="210" width="76" height="66" rx="8" fill="#e5b37c"/>
+    <path d="M164 229 H240 M202 210 V229"/>
   </g>
-  <!-- Pfeil -->
-  <path d="M470 220 q40 -70 100 -40" fill="none" stroke="#0d5c69" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 16"/>
-  <path d="M556 166 l22 16 l-26 8" fill="none" stroke="#0d5c69" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Pfeil zum Container -->
+  <g fill="none" stroke="#285e54" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M166 146 q32 -54 80 -30" stroke-dasharray="3 18"/>
+    <path d="M232 104 l20 14 l-23 9"/>
+  </g>
 </svg>

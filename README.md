@@ -27,8 +27,8 @@ This folder contains the complete, self-contained static build of `studies-servi
 - `README.md` – This file
 
 ### Built SPA bundles (`assets/`)
-- `assets/index-BnS9_l_f.js` – Application JavaScript bundle
-- `assets/index-fbWjf1fC.css` – Application stylesheet bundle
+- `assets/index-CeOYSf_m.js` – Application JavaScript bundle
+- `assets/index-DCZg-iku.css` – Application stylesheet bundle
 
 ### Admin pages (`Unterseiten/`)
 - `Unterseiten/admin-login.html` – Firebase-protected admin login (`noindex, nofollow`)
@@ -53,7 +53,7 @@ This folder contains the complete, self-contained static build of `studies-servi
 - `Img/Umzug.png` – Moving service illustration
 - `Img/aufbau.png` – Furniture assembly illustration
 - `Img/Transport.png` – Transport service illustration
-- `Img/entruempelung.svg` – Disposal & clearance illustration
+- `Img/entruempelung.svg` – Disposal & clearance illustration (transparent background)
 - `Img/fotos/gewerbeumzug.webp` – Gallery photo (business customers)
 - `Img/fotos/ladung-lkw.webp` – Gallery photo (neatly loaded)
 - `Img/fotos/ladungssicherung.webp` – Gallery photo (load securing)
