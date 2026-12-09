@@ -88,16 +88,16 @@ const SEITEN = [
   {
     id: 'lux', region: true, datei: { de: 'umzug-luxemburg.html', fr: 'fr/demenagement-luxembourg.html', en: 'en/removals-luxembourg.html' }, prio: '0.9',
     titel: {
-      de: 'Umzug Luxemburg – Umzugsfirma aus Trier | Studies',
-      fr: 'Déménagement Luxembourg – déménageur depuis Trèves | Studies',
-      en: 'Removals Luxembourg – Moving Company near Trier | Studies',
+      de: 'Umzug in & nach Luxemburg – Umzugsfirma | Studies',
+      fr: 'Déménagement au Luxembourg & vers le Luxembourg | Studies',
+      en: 'Removals in & to Luxembourg – Moving Company | Studies',
     },
     beschreibung: {
-      de: 'Umzug nach, von oder innerhalb Luxemburg: Privat- und Gewerbeumzüge mit Möbel Ab- und Aufbau, von Trier aus. Preis sofort online berechnen oder per WhatsApp anfragen.',
-      fr: 'Déménagement vers, depuis ou à l’intérieur du Luxembourg : particuliers et entreprises, démontage et montage des meubles. Prix en ligne immédiat ou demande sur WhatsApp.',
-      en: 'Moving to, from or within Luxembourg: home and office removals with furniture assembly, based near Trier. Get your price online or ask on WhatsApp.',
+      de: 'Umzug in oder nach Luxemburg: Privat- und Gewerbeumzüge mit Möbel Ab- und Aufbau, von Trier aus. Preis sofort online berechnen oder per WhatsApp anfragen.',
+      fr: 'Déménagement au Luxembourg ou vers le Luxembourg : particuliers et entreprises, démontage et montage des meubles. Prix en ligne immédiat ou demande sur WhatsApp.',
+      en: 'Moving within or to Luxembourg: home and office removals with furniture assembly, based near Trier. Get your price online or ask on WhatsApp.',
     },
-    linkText: { de: 'Umzug Luxemburg', fr: 'Déménagement Luxembourg', en: 'Removals Luxembourg' },
+    linkText: { de: 'Umzug in & nach Luxemburg', fr: 'Déménagement au & vers le Luxembourg', en: 'Removals in & to Luxembourg' },
   },
   {
     id: 'entr', region: true, datei: { de: 'entruempelung-trier.html', fr: 'fr/debarras-luxembourg-treves.html', en: 'en/house-clearance-trier-luxembourg.html' }, prio: '0.9',

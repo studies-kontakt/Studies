@@ -8,33 +8,33 @@ const wa = text => WA + '?text=' + encodeURIComponent(text);
 module.exports = {
   lux: {
     bild: '/Img/fotos/transporter-teppich.webp',
-    bildAlt: { de: 'Studies Transporter für Umzüge nach Luxemburg', fr: 'Camionnette Studies pour les déménagements au Luxembourg', en: 'Studies van for removals to Luxembourg' },
+    bildAlt: { de: 'Studies Transporter für Umzüge in und nach Luxemburg', fr: 'Camionnette Studies pour les déménagements au Luxembourg et vers le Luxembourg', en: 'Studies van for removals in and to Luxembourg' },
     badge: { de: '📍 Trier ⇄ Luxemburg', fr: '📍 Trèves ⇄ Luxembourg', en: '📍 Trier ⇄ Luxembourg' },
     h1: {
-      de: 'Umzug <span>Luxemburg</span> – von Trier aus, über die Grenze',
-      fr: 'Déménagement <span>Luxembourg</span> – depuis Trèves, au-delà des frontières',
-      en: 'Removals <span>Luxembourg</span> – from Trier, across the border',
+      de: 'Umzug <span>in &amp; nach Luxemburg</span>',
+      fr: 'Déménagement <span>au &amp; vers le Luxembourg</span>',
+      en: 'Removals <span>in &amp; to Luxembourg</span>',
     },
     lead: {
-      de: 'Ob nach Luxemburg, aus Luxemburg nach Deutschland oder innerhalb Luxemburgs: Studies übernimmt Ihren kompletten Umzug – für Privat- und Gewerbekunden. Preis sofort online berechnen.',
-      fr: 'Vers le Luxembourg, du Luxembourg vers l’Allemagne ou à l’intérieur du pays : Studies prend en charge votre déménagement complet – pour particuliers et entreprises. Calculez votre prix en ligne immédiatement.',
-      en: 'Moving to Luxembourg, from Luxembourg to Germany or within Luxembourg: Studies handles your complete move – for private and business customers. Calculate your price online instantly.',
+      de: 'Ob innerhalb Luxemburgs, nach Luxemburg oder aus Luxemburg nach Deutschland: Studies übernimmt Ihren kompletten Umzug – für Privat- und Gewerbekunden. Preis sofort online berechnen.',
+      fr: 'À l’intérieur du Luxembourg, vers le Luxembourg ou du Luxembourg vers l’Allemagne : Studies prend en charge votre déménagement complet – pour particuliers et entreprises. Calculez votre prix en ligne immédiatement.',
+      en: 'Moving within Luxembourg, to Luxembourg or from Luxembourg to Germany: Studies handles your complete move – for private and business customers. Calculate your price online instantly.',
     },
     knopf1: { ziel: 'umzug', text: { de: 'Jetzt Preis berechnen', fr: 'Calculer mon prix', en: 'Calculate my price' } },
-    knopf2: { href: { de: wa('Hallo, ich plane einen Umzug von/nach Luxemburg.'), fr: wa('Bonjour, je prévois un déménagement au Luxembourg.'), en: wa('Hello, I am planning a move to/from Luxembourg.') }, text: { de: '💬 WhatsApp', fr: '💬 WhatsApp', en: '💬 WhatsApp' } },
+    knopf2: { href: { de: wa('Hallo, ich plane einen Umzug in/nach Luxemburg.'), fr: wa('Bonjour, je prévois un déménagement au Luxembourg.'), en: wa('Hello, I am planning a move in/to Luxembourg.') }, text: { de: '💬 WhatsApp', fr: '💬 WhatsApp', en: '💬 WhatsApp' } },
     text: {
-      titel: { de: 'Ihr Umzug zwischen Trier und Luxemburg', fr: 'Votre déménagement entre Trèves et le Luxembourg', en: 'Your move between Trier and Luxembourg' },
+      titel: { de: 'Ihr Umzug in und nach Luxemburg', fr: 'Votre déménagement au Luxembourg et vers le Luxembourg', en: 'Your move in and to Luxembourg' },
       absaetze: {
         de: [
-          'Trier liegt direkt an der Grenze – deshalb gehören Umzüge nach und aus Luxemburg für uns zum Alltag. Wir kennen die Strecken über Wasserbillig, Grevenmacher und Remich genauso wie die Straßen in Luxemburg-Stadt.',
+          'Trier liegt direkt an der Grenze – deshalb gehören Umzüge in und nach Luxemburg für uns zum Alltag. Wir kennen die Strecken über Wasserbillig, Grevenmacher und Remich genauso wie die Straßen in Luxemburg-Stadt.',
           'Sie bekommen alles aus einer Hand: Möbel Ab- und Aufbau, Verladen mit Ladungssicherung, Transport im eigenen Transporter bis 3,5 t und auf Wunsch die Entsorgung von Dingen, die nicht mehr mitsollen.',
         ],
         fr: [
-          'Trèves se trouve juste à la frontière – les déménagements vers et depuis le Luxembourg font donc partie de notre quotidien. Nous connaissons les trajets par Wasserbillig, Grevenmacher et Remich aussi bien que les rues de Luxembourg-Ville.',
+          'Trèves se trouve juste à la frontière – les déménagements au Luxembourg et vers le Luxembourg font donc partie de notre quotidien. Nous connaissons les trajets par Wasserbillig, Grevenmacher et Remich aussi bien que les rues de Luxembourg-Ville.',
           'Tout est pris en charge par un seul interlocuteur : démontage et remontage des meubles, chargement avec arrimage, transport dans notre propre utilitaire jusqu’à 3,5 t et, si vous le souhaitez, l’évacuation de ce qui ne doit pas déménager.',
         ],
         en: [
-          'Trier sits right on the border – so moves to and from Luxembourg are part of our everyday work. We know the routes via Wasserbillig, Grevenmacher and Remich just as well as the streets of Luxembourg City.',
+          'Trier sits right on the border – so moves in and to Luxembourg are part of our everyday work. We know the routes via Wasserbillig, Grevenmacher and Remich just as well as the streets of Luxembourg City.',
           'You get everything from one provider: furniture disassembly and reassembly, loading with proper load securing, transport in our own van up to 3.5 t and, if you like, disposal of anything you don’t want to take with you.',
         ],
       },
@@ -44,17 +44,17 @@ module.exports = {
       liste: [
         { icon: '🏠', t: { de: 'Privatumzug', fr: 'Déménagement privé', en: 'Home removals' }, p: { de: 'Wohnung oder Haus – vom ersten Karton bis zur letzten Fahrt.', fr: 'Appartement ou maison – du premier carton au dernier trajet.', en: 'Flat or house – from the first box to the last trip.' } },
         { icon: '🏢', t: { de: 'Gewerbeumzug', fr: 'Déménagement d’entreprise', en: 'Office & business moves' }, p: { de: 'Büro, Praxis oder Laden – Geräte und Möbel sicher verladen.', fr: 'Bureau, cabinet ou commerce – équipements et meubles chargés en toute sécurité.', en: 'Office, practice or shop – equipment and furniture safely loaded.' } },
-        { icon: '🔧', t: { de: 'Möbel Ab- & Aufbau', fr: 'Démontage & montage de meubles', en: 'Furniture disassembly & assembly' }, p: { de: 'Werkzeug bringen wir mit – Schränke, Betten und Küchenmöbel.', fr: 'Nous apportons les outils – armoires, lits et meubles de cuisine.', en: 'We bring the tools – wardrobes, beds and kitchen units.' } },
+        { icon: '🔧', t: { de: 'Möbel Ab- & Aufbau', fr: 'Démontage & montage de meubles', en: 'Furniture disassembly & assembly' }, p: { de: 'Wir bauen Schränke, Betten und Küchenmöbel ab und wieder auf – das Werkzeug haben wir dabei.', fr: 'Nous démontons et remontons armoires, lits et meubles de cuisine – avec nos propres outils.', en: 'We take apart and reassemble wardrobes, beds and kitchen units – using our own tools.' } },
         { icon: '🚚', t: { de: 'Transporte & Einzelstücke', fr: 'Transports & pièces uniques', en: 'Transport & single items' }, p: { de: 'Auch einzelne Möbelstücke oder Geräte – mit Transporter und Fahrer.', fr: 'Même un seul meuble ou appareil – avec camionnette et chauffeur.', en: 'Even a single piece of furniture or appliance – van with driver.' } },
       ],
     },
     orte: {
-      titel: { de: 'Hier sind wir in Luxemburg unterwegs', fr: 'Où nous intervenons au Luxembourg', en: 'Where we work in Luxembourg' },
-      unter: { de: 'Im ganzen Großherzogtum – und natürlich in Trier und ganz Rheinland-Pfalz.', fr: 'Dans tout le Grand-Duché – et bien sûr à Trèves et dans toute la Rhénanie-Palatinat.', en: 'Across the whole Grand Duchy – and of course in Trier and all of Rhineland-Palatinate.' },
+      titel: { de: 'Unser Einsatzgebiet', fr: 'Notre zone d’intervention', en: 'Where we work' },
+      unter: { de: 'Ganz Luxemburg, Trier und Umgebung sowie ganz Rheinland-Pfalz – auf Wunsch auch EU-weit.', fr: 'Tout le Luxembourg, Trèves et ses environs ainsi que toute la Rhénanie-Palatinat – et sur demande dans toute l’UE.', en: 'All of Luxembourg, Trier and the surrounding area and all of Rhineland-Palatinate – EU-wide on request.' },
       liste: {
-        de: ['Luxemburg-Stadt', 'Esch-sur-Alzette', 'Differdingen', 'Düdelingen', 'Strassen', 'Bartringen', 'Hesperingen', 'Mersch', 'Ettelbrück', 'Diekirch', 'Wiltz', 'Echternach', 'Grevenmacher', 'Remich', 'Mertert', 'Wasserbillig', 'Mondorf-les-Bains', 'Junglinster', 'Trier', 'Konz', 'Saarburg'],
-        fr: ['Luxembourg-Ville', 'Esch-sur-Alzette', 'Differdange', 'Dudelange', 'Strassen', 'Bertrange', 'Hesperange', 'Mersch', 'Ettelbruck', 'Diekirch', 'Wiltz', 'Echternach', 'Grevenmacher', 'Remich', 'Mertert', 'Wasserbillig', 'Mondorf-les-Bains', 'Junglinster', 'Trèves', 'Konz', 'Saarburg'],
-        en: ['Luxembourg City', 'Esch-sur-Alzette', 'Differdange', 'Dudelange', 'Strassen', 'Bertrange', 'Hesperange', 'Mersch', 'Ettelbruck', 'Diekirch', 'Wiltz', 'Echternach', 'Grevenmacher', 'Remich', 'Mertert', 'Wasserbillig', 'Mondorf-les-Bains', 'Junglinster', 'Trier', 'Konz', 'Saarburg'],
+        de: ['Ganz Luxemburg', 'Trier & Umgebung', 'Rheinland-Pfalz', 'EU-weit'],
+        fr: ['Tout le Luxembourg', 'Trèves & environs', 'Rhénanie-Palatinat', 'Toute l’UE'],
+        en: ['All of Luxembourg', 'Trier & surrounding area', 'Rhineland-Palatinate', 'EU-wide'],
       },
     },
     schritte: {
@@ -66,28 +66,26 @@ module.exports = {
       ],
     },
     faq: {
-      titel: { de: 'Häufige Fragen zum Umzug nach Luxemburg', fr: 'Questions fréquentes sur le déménagement au Luxembourg', en: 'FAQ: moving to Luxembourg' },
+      titel: { de: 'Häufige Fragen zum Umzug in & nach Luxemburg', fr: 'Questions fréquentes sur le déménagement au Luxembourg', en: 'FAQ: moving in & to Luxembourg' },
       liste: [
-        { f: { de: 'Zieht ihr auch von Deutschland nach Luxemburg um?', fr: 'Déménagez-vous aussi de l’Allemagne vers le Luxembourg ?', en: 'Do you move from Germany to Luxembourg?' },
-          a: { de: 'Ja. Wir ziehen von Trier und ganz Rheinland-Pfalz nach Luxemburg um, von Luxemburg nach Deutschland und innerhalb Luxemburgs – auf Wunsch auch EU-weit.', fr: 'Oui. Nous déménageons de Trèves et de toute la Rhénanie-Palatinat vers le Luxembourg, du Luxembourg vers l’Allemagne et à l’intérieur du Luxembourg – et sur demande dans toute l’UE.', en: 'Yes. We move people from Trier and all of Rhineland-Palatinate to Luxembourg, from Luxembourg to Germany and within Luxembourg – and EU-wide on request.' } },
+        { f: { de: 'Macht ihr Umzüge innerhalb Luxemburgs und nach Luxemburg?', fr: 'Faites-vous des déménagements au Luxembourg et vers le Luxembourg ?', en: 'Do you do moves within Luxembourg and to Luxembourg?' },
+          a: { de: 'Ja. Wir machen Umzüge innerhalb Luxemburgs, von Trier und ganz Rheinland-Pfalz nach Luxemburg und von Luxemburg nach Deutschland – auf Wunsch auch EU-weit.', fr: 'Oui. Nous déménageons de Trèves et de toute la Rhénanie-Palatinat vers le Luxembourg, du Luxembourg vers l’Allemagne et à l’intérieur du Luxembourg – et sur demande dans toute l’UE.', en: 'Yes. We move people from Trier and all of Rhineland-Palatinate to Luxembourg, from Luxembourg to Germany and within Luxembourg – and EU-wide on request.' } },
         { f: { de: 'Wie bekomme ich einen Preis?', fr: 'Comment obtenir un prix ?', en: 'How do I get a price?' },
           a: { de: 'Mit unserem Online-Rechner sehen Sie Ihren Preis sofort. Danach senden Sie die Anfrage ab, wir prüfen alles und melden uns mit der Auftragsbestätigung. Fragen beantworten wir gern per WhatsApp.', fr: 'Notre calculateur en ligne affiche votre prix immédiatement. Ensuite, vous envoyez la demande, nous vérifions tout et revenons vers vous avec la confirmation. Pour toute question, écrivez-nous sur WhatsApp.', en: 'Our online calculator shows your price instantly. Then you send the request, we check everything and get back to you with the confirmation. Questions? Message us on WhatsApp.' } },
         { f: { de: 'Baut ihr Möbel auch ab und wieder auf?', fr: 'Démontez-vous et remontez-vous aussi les meubles ?', en: 'Do you take furniture apart and reassemble it?' },
-          a: { de: 'Ja. Schränke, Betten, Regale und Küchenmöbel bauen wir ab und am neuen Ort wieder auf. Das Werkzeug bringen wir mit.', fr: 'Oui. Armoires, lits, étagères et meubles de cuisine : nous les démontons et les remontons dans votre nouveau logement. Nous apportons les outils.', en: 'Yes. Wardrobes, beds, shelves and kitchen units are taken apart and reassembled at your new home. We bring the tools.' } },
-        { f: { de: 'Könnt ihr alte Möbel gleich mitnehmen und entsorgen?', fr: 'Pouvez-vous emporter et éliminer les vieux meubles ?', en: 'Can you take away and dispose of old furniture?' },
-          a: { de: 'Ja. Was nicht mit umziehen soll, räumen wir aus, transportieren es ab und entsorgen es fachgerecht.', fr: 'Oui. Ce qui ne doit pas déménager, nous le débarrassons, l’évacuons et l’éliminons dans les règles.', en: 'Yes. Whatever isn’t coming with you, we clear out, haul away and dispose of properly.' } },
+          a: { de: 'Ja. Schränke, Betten, Regale und Küchenmöbel bauen wir ab und am neuen Ort wieder auf – das Werkzeug haben wir dabei.', fr: 'Oui. Armoires, lits, étagères et meubles de cuisine : nous les démontons et les remontons dans votre nouveau logement. Nous apportons les outils.', en: 'Yes. Wardrobes, beds, shelves and kitchen units are taken apart and reassembled at your new home. We bring the tools.' } },
       ],
     },
     cta: {
-      titel: { de: 'Umzug nach Luxemburg geplant?', fr: 'Un déménagement au Luxembourg en vue ?', en: 'Planning a move to Luxembourg?' },
+      titel: { de: 'Umzug in oder nach Luxemburg geplant?', fr: 'Un déménagement au Luxembourg en vue ?', en: 'Planning a move in or to Luxembourg?' },
       text: { de: 'Berechnen Sie Ihren Preis online oder schreiben Sie uns auf WhatsApp.', fr: 'Calculez votre prix en ligne ou écrivez-nous sur WhatsApp.', en: 'Calculate your price online or message us on WhatsApp.' },
     },
     links: ['entr', 'umzug', 'start'],
   },
 
   entr: {
-    bild: '/Img/fotos/ladung-lkw.webp',
-    bildAlt: { de: 'Verladene Möbel im Transporter bei einer Entrümpelung', fr: 'Meubles chargés dans le camion lors d’un débarras', en: 'Furniture loaded into the van during a house clearance' },
+    bild: '/Img/entruempelung.svg',
+    bildAlt: { de: 'Illustration: Entrümpelung – Möbel und Kartons kommen in den Container', fr: 'Illustration : débarras – meubles et cartons dans la benne', en: 'Illustration: house clearance – furniture and boxes going into a skip' },
     badge: { de: '♻️ Trier · Luxemburg · Rheinland-Pfalz', fr: '♻️ Trèves · Luxembourg · Rhénanie-Palatinat', en: '♻️ Trier · Luxembourg · Rhineland-Palatinate' },
     h1: {
       de: '<span>Entrümpelung</span> in Trier &amp; Luxemburg',
@@ -128,12 +126,12 @@ module.exports = {
       ],
     },
     orte: {
-      titel: { de: 'Hier entrümpeln wir', fr: 'Où nous intervenons', en: 'Where we work' },
-      unter: { de: 'Trier und Umgebung, ganz Rheinland-Pfalz und ganz Luxemburg.', fr: 'Trèves et environs, toute la Rhénanie-Palatinat et tout le Luxembourg.', en: 'Trier and the surrounding area, all of Rhineland-Palatinate and all of Luxembourg.' },
+      titel: { de: 'Unser Einsatzgebiet', fr: 'Notre zone d’intervention', en: 'Where we work' },
+      unter: { de: 'Ganz Luxemburg, Trier und Umgebung sowie ganz Rheinland-Pfalz – auf Wunsch auch EU-weit.', fr: 'Tout le Luxembourg, Trèves et ses environs ainsi que toute la Rhénanie-Palatinat – et sur demande dans toute l’UE.', en: 'All of Luxembourg, Trier and the surrounding area and all of Rhineland-Palatinate – EU-wide on request.' },
       liste: {
-        de: ['Trier', 'Konz', 'Schweich', 'Saarburg', 'Hermeskeil', 'Bitburg', 'Wittlich', 'Luxemburg-Stadt', 'Esch-sur-Alzette', 'Grevenmacher', 'Remich', 'Echternach', 'Mertert', 'Wasserbillig'],
-        fr: ['Trèves', 'Konz', 'Schweich', 'Saarburg', 'Hermeskeil', 'Bitburg', 'Wittlich', 'Luxembourg-Ville', 'Esch-sur-Alzette', 'Grevenmacher', 'Remich', 'Echternach', 'Mertert', 'Wasserbillig'],
-        en: ['Trier', 'Konz', 'Schweich', 'Saarburg', 'Hermeskeil', 'Bitburg', 'Wittlich', 'Luxembourg City', 'Esch-sur-Alzette', 'Grevenmacher', 'Remich', 'Echternach', 'Mertert', 'Wasserbillig'],
+        de: ['Ganz Luxemburg', 'Trier & Umgebung', 'Rheinland-Pfalz', 'EU-weit'],
+        fr: ['Tout le Luxembourg', 'Trèves & environs', 'Rhénanie-Palatinat', 'Toute l’UE'],
+        en: ['All of Luxembourg', 'Trier & surrounding area', 'Rhineland-Palatinate', 'EU-wide'],
       },
     },
     schritte: {
