@@ -15,6 +15,24 @@
     ['Kontakt', 'Contact', 'Contact'],
     ['Datenschutz', 'Confidentialité', 'Privacy policy'],
     ['Logo Mitte', 'Logo', 'Logo'],
+    ['Umzug Luxemburg', 'Déménagement Luxembourg', 'Removals Luxembourg'],
+    ['Entrümpelung', 'Débarras', 'House clearance'],
+    ['Entrümpelung Trier', 'Débarras Trèves & Luxembourg', 'House clearance Trier & Luxembourg'],
+    ['Mehr zur Entrümpelung →', 'En savoir plus sur le débarras →', 'More about house clearance →'],
+    ['Umzüge in Trier, Luxemburg & Umgebung', 'Déménagements à Trèves, au Luxembourg & environs', 'Removals in Trier, Luxembourg & the surrounding area'],
+    ['Von Trier aus sind wir in der ganzen Region für Sie unterwegs – auch über die Grenze.',
+      'Depuis Trèves, nous intervenons dans toute la région – aussi de l’autre côté de la frontière.',
+      'From Trier we cover the whole region – across the border too.'],
+    ['Umzug in oder nach Luxemburg', 'Déménagement au ou vers le Luxembourg', 'Removals in or to Luxembourg'],
+    ['Umzüge innerhalb Luxemburgs, nach Luxemburg und von Luxemburg nach Deutschland – im ganzen Land.',
+      'Déménagements à l’intérieur du Luxembourg, vers le Luxembourg et du Luxembourg vers l’Allemagne – dans tout le pays.',
+      'Moves within Luxembourg, to Luxembourg and from Luxembourg to Germany – across the whole country.'],
+    ['Mehr erfahren →', 'En savoir plus →', 'Learn more →'],
+    ['Preis berechnen →', 'Calculer le prix →', 'Calculate price →'],
+    ['Entrümpelung Trier & Luxemburg', 'Débarras Trèves & Luxembourg', 'House clearance Trier & Luxembourg'],
+    ['Wohnung, Haus, Keller, Dachboden oder Garage: Wir räumen aus, transportieren ab und entsorgen fachgerecht.',
+      'Appartement, maison, cave, grenier ou garage : nous vidons, évacuons et éliminons dans les règles.',
+      'Flat, house, cellar, attic or garage: we clear it out, haul it away and dispose of it properly.'],
 
     // Startseite – Hero
     ['📍 Trier · Rheinland-Pfalz · Luxemburg ·', '📍 Trèves · Rhénanie-Palatinat · Luxembourg ·', '📍 Trier · Rhineland-Palatinate · Luxembourg ·'],
@@ -453,10 +471,25 @@
   window.alert = m => altAlert(typeof m === 'string' ? tr(m) : m);
   window.confirm = m => altConfirm(typeof m === 'string' ? tr(m) : m);
 
+  // Seiten mit eigener Adresse je Sprache (für Google): <link rel="alternate" hreflang="..">
+  const ALT = {};
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(l => {
+    if (SPRACHEN.includes(l.hreflang)) {
+      try { ALT[l.hreflang] = new URL(l.getAttribute('href'), location.href).pathname; } catch (e) {}
+    }
+  });
+  const RENDER = window.__SPRACHE_RENDER || null; // nur für das Bau-Skript (werkzeuge/seiten-bauen.mjs)
+  const FEST = !RENDER && Object.keys(ALT).length > 0;
+  const SEITE = (document.documentElement.lang || 'de').slice(0, 2).toLowerCase();
+
   function setzen(l) {
     if (!SPRACHEN.includes(l)) return;
-    sprache = l;
     try { localStorage.setItem('sprache', l); } catch (e) {}
+    if (FEST) {
+      if (l !== SEITE && ALT[l]) location.href = ALT[l] + location.hash;
+      return;
+    }
+    sprache = l;
     anwenden();
   }
 
@@ -484,6 +517,7 @@
     }
     ziel.insertBefore(box, ziel.firstChild);
     const css = document.createElement('style');
+    css.setAttribute('data-sprache-js', '');
     css.textContent = `
       .right-menu{display:flex;align-items:center;justify-content:flex-end;gap:14px;}
       .sprachwahl{display:inline-flex;background:#eef6f6;border:1px solid #cfe3e5;border-radius:999px;padding:3px;gap:2px;}
@@ -497,9 +531,21 @@
   }
 
   function start() {
+    if (FEST) {
+      // Seite hat feste Sprache. Wer intern (z. B. vom Rechner zurück) kommt und eine andere
+      // Sprache gewählt hat, landet auf der passenden Sprachversion.
+      let w = null;
+      try { w = localStorage.getItem('sprache'); } catch (e) {}
+      let intern = false;
+      try { intern = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+      if (w && w !== SEITE && ALT[w] && intern) { location.replace(ALT[w] + location.hash); return; }
+      try { localStorage.setItem('sprache', SEITE); } catch (e) {}
+    }
     schalter();
     let l = null;
-    try { l = localStorage.getItem('sprache'); } catch (e) {}
+    if (RENDER) l = RENDER;
+    else if (FEST) l = SEITE;
+    else try { l = localStorage.getItem('sprache'); } catch (e) {}
     if (!l) {
       const nav = (navigator.language || 'de').slice(0, 2).toLowerCase();
       l = nav === 'fr' ? 'fr' : nav === 'en' ? 'en' : 'de';
@@ -516,6 +562,7 @@
     const k = document.querySelector('.Kopfzeile');
     if (!k) return;
     const css = document.createElement('style');
+    css.setAttribute('data-sprache-js', '');
     css.textContent = '.Kopfzeile{transition:transform .35s ease,box-shadow .35s ease!important;will-change:transform}' +
       '.Kopfzeile.eingeklappt{transform:translateY(-115%)!important;box-shadow:none!important}';
     document.head.appendChild(css);
