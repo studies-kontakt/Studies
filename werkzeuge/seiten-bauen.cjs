@@ -467,7 +467,7 @@ ${c.faq.liste.map(q => `  <details><summary>${q.f[l]}</summary><p>${q.a[l]}</p><
     document.getElementById('menuButton').classList.toggle('open');
   });
 </script>
-<script src="/sprache.js?v=20261209a"></script>
+<script src="/sprache.js?v=20261209b"></script>
 </body>
 </html>
 `;
