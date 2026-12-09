@@ -1,0 +1,21 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rabattAktionen": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'NdHugRUgr0hkeDAUqkFz6GZxULw2'",
+      "$aktionId": {
+        ".validate": "newData.hasChildren(['titel', 'text', 'farbe', 'seiten', 'erstellt'])",
+        "titel": { ".validate": "newData.isString() && newData.val().length <= 200" },
+        "text": { ".validate": "newData.isString() && newData.val().length <= 2000" },
+        "farbe": { ".validate": "newData.isString() && newData.val().length <= 20" },
+        "erstellt": { ".validate": "newData.isString()" },
+        "seiten": {
+          "$i": { ".validate": "newData.isString() && newData.val().length <= 20" }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
