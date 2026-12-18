@@ -21,7 +21,7 @@ This folder contains the complete, self-contained static build of `studies-servi
 - `google6261f473555b2b42.html` – Google Search Console verification file
 - `database.rules.json` – Firebase Realtime Database security rules
 - `firebase-config.js` – Firebase project configuration for discounts & admin login
-- `favicon.ico`, `favicon-48.png`, `favicon-192.png`, `apple-touch-icon.png` – Favicons (aus Img/Logo.png)
+- `favicon.ico`, `favicon-48.png`, `favicon-192.png`, `apple-touch-icon.png` – Favicons (aus Img/Logo2-green.png)
 - `rabatt-anzeige.js` – Legacy script kept alongside admin tooling
 - `sprache.js` – Legacy script kept alongside admin tooling
 - `README.md` – This file
