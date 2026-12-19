@@ -27,7 +27,7 @@ This folder contains the complete, self-contained static build of `studies-servi
 - `README.md` – This file
 
 ### Built SPA bundles (`assets/`)
-- `assets/index-studies-20261218.js` – Application JavaScript bundle
+- `assets/index-studies-20261219.js` – Application JavaScript bundle
 - `assets/index-DCZg-iku.css` – Application stylesheet bundle
 
 ### Admin pages (`Unterseiten/`)
