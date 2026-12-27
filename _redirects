@@ -1,30 +1,53 @@
 # Old German pages -> new routes (301)
+# Jede alte Adresse steht mit und ohne .html da: Cloudflare hat die Seiten ohne .html ausgeliefert, so kennt sie Google.
 /Unterseiten/Umzug.html /rechner/umzug 301
+/Unterseiten/Umzug /rechner/umzug 301
 /Unterseiten/MoebelAufbau.html /rechner/moebel 301
+/Unterseiten/MoebelAufbau /rechner/moebel 301
 /Unterseiten/Transport.html /rechner/transport 301
+/Unterseiten/Transport /rechner/transport 301
 /Unterseiten/ÜberUns.html /ueber-uns 301
+/Unterseiten/ÜberUns /ueber-uns 301
 /Unterseiten/%C3%9CberUns.html /ueber-uns 301
+/Unterseiten/%C3%9CberUns /ueber-uns 301
 /Unterseiten/Impressum.html /impressum 301
+/Unterseiten/Impressum /impressum 301
 /Unterseiten/Datenschutz.html /datenschutz 301
+/Unterseiten/Datenschutz /datenschutz 301
 /Unterseiten/review.html /rechner/umzug/uebersicht 301
+/Unterseiten/review /rechner/umzug/uebersicht 301
 /Unterseiten/review2.html /rechner/transport/uebersicht 301
+/Unterseiten/review2 /rechner/transport/uebersicht 301
 /Unterseiten/review3.html /rechner/moebel/uebersicht 301
+/Unterseiten/review3 /rechner/moebel/uebersicht 301
 /Unterseiten/kontakt.html /rechner/umzug/kontakt 301
+/Unterseiten/kontakt /rechner/umzug/kontakt 301
 /Unterseiten/Kontakt2.html /rechner/transport/kontakt 301
+/Unterseiten/Kontakt2 /rechner/transport/kontakt 301
 /Unterseiten/kontakt3.html /rechner/moebel/kontakt 301
+/Unterseiten/kontakt3 /rechner/moebel/kontakt 301
 /Unterseiten/Tanke.html /danke 301
+/Unterseiten/Tanke /danke 301
 
 # Old English pages -> new routes with EN preselected (301)
 /en/moving.html /rechner/umzug?lang=en 301
+/en/moving /rechner/umzug?lang=en 301
 /en/furniture-assembly.html /rechner/moebel?lang=en 301
+/en/furniture-assembly /rechner/moebel?lang=en 301
 /en/transport.html /rechner/transport?lang=en 301
+/en/transport /rechner/transport?lang=en 301
 /en/about.html /ueber-uns?lang=en 301
+/en/about /ueber-uns?lang=en 301
 
 # Old French pages -> new routes with FR preselected (301)
 /fr/demenagement.html /rechner/umzug?lang=fr 301
+/fr/demenagement /rechner/umzug?lang=fr 301
 /fr/montage-meubles.html /rechner/moebel?lang=fr 301
+/fr/montage-meubles /rechner/moebel?lang=fr 301
 /fr/transport.html /rechner/transport?lang=fr 301
+/fr/transport /rechner/transport?lang=fr 301
 /fr/a-propos.html /ueber-uns?lang=fr 301
+/fr/a-propos /ueber-uns?lang=fr 301
 
 # Admin static pages (/Unterseiten/admin-login.html & /Unterseiten/admin-rabatt.html)
 # are served directly as static files; Cloudflare Pages serves existing files before SPA fallback.
